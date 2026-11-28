@@ -2,16 +2,31 @@
   "core_aliases": [],
   "counts": {
     "core_aliases": 0,
+    "deferred_launchers": 2,
     "dependency_cores": 18,
-    "files": 2998,
+    "files": 3011,
     "manual_core_launchers": 47,
     "mgls": 1,
-    "mras": 1731,
-    "ongo_cores": 184,
-    "rom_archives": 1059,
+    "mras": 1737,
+    "ongo_cores": 186,
+    "rom_archives": 1064,
     "unlisted_rom_launchers": 0
   },
   "database_id": "Videodr0me/MiSTer_Ongo_Isolated",
+  "deferred_launchers": [
+    {
+      "destination": "_Ongo/_Arcade/_alternatives/_Race Drivin'/Race Drivin' (compact, rev 5).mra",
+      "path": "_Arcade/_alternatives/_Race Drivin'/Race Drivin' (compact, rev 5).mra",
+      "reason": "Required core absent from configured catalogs",
+      "reference": "RaceDrivin_compact"
+    },
+    {
+      "destination": "_Ongo/_Arcade/_alternatives/_Race Drivin'/Race Drivin' (compact, rev 5, slapstic-free).mra",
+      "path": "_Arcade/_alternatives/_Race Drivin'/Race Drivin' (compact, rev 5, slapstic-free).mra",
+      "reason": "Required core absent from configured catalogs",
+      "reference": "RaceDrivin_compact"
+    }
+  ],
   "excluded_files": [],
   "external_dependencies": [
     {
@@ -306,8 +321,8 @@
     },
     "distribution": {
       "db_id": "distribution_mister",
-      "sha256": "515ca9937c5bd69e6988b1d4d970584455bebf002580179e092a4ef3c37a877b",
-      "timestamp": 1795700429,
+      "sha256": "3b7182fc5825c181be0fb9477e21f03932e9f41ba19d4eae265d9b834815c52a",
+      "timestamp": 1795819731,
       "url": "https://raw.githubusercontent.com/theypsilon/MultiDatabases_MiSTer/db/distribution-mister-pinned-linux/db.json.zip"
     },
     "jtcores": {
@@ -318,8 +333,8 @@
     },
     "ongo": {
       "db_id": "OngoGablogian/MiSTer_Ongo",
-      "sha256": "6423e952d3d713aeac895d1fd65fb235eab73a09eb61d875c92bfd1cb5afe160",
-      "timestamp": 1795643107,
+      "sha256": "55c6546492f15be6ae401027656fc9d060afedac261f91d257f93aa384b00b78",
+      "timestamp": 1795727727,
       "url": "https://raw.githubusercontent.com/OngoGablogian/MiSTer_Ongo/db/db.json.zip"
     },
     "roms": {
