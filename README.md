@@ -68,6 +68,10 @@ The generated [report.json](https://github.com/Videodr0me/MiSTer_Ongo_Isolated/b
 dependency cores, compatibility copies, excluded empty files, manually supplied cores, and ROM archive references absent from both catalogs.
 These checks establish catalog consistency; they do not test hardware behavior or verify downloaded ROM contents.
 
+- Race Drivin' (compact, rev 5) and its slapstic-free variant are temporarily omitted while `RaceDrivin_compact`
+  is absent from Ongo and the configured public core catalogs. Both return automatically when a matching nonempty core is available.
+  The exact launcher paths and reasons are listed in `report.json` under `deferred_launchers`. Their source hashes and XML are
+  still checked; this exception applies only to these two paths with that core reference. Other unresolved dependencies still block publication.
 - Ongo's CV1000 MRAs require Raki's separately obtained `ikacore_CV1k` core. Put that RBF in `_Ongo/cores`.
   The adapter does not obtain or publish it, and does not claim ownership of a manually added RBF.
 - Some upstream MRAs reference archives not listed by Ongo or the standard ROM database. They remain available, with the missing names recorded in the report.

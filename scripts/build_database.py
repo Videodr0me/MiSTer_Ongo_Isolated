@@ -215,7 +215,7 @@ def build(config, dbs, launchers, previous=None):
     ongo = dbs["ongo"]
     files, payloads, folded = {}, {}, {}
     report = {"external_dependencies": [], "manual_cores": [], "unlisted_roms": [],
-              "excluded_files": [], "shared_roms": [], "core_aliases": []}
+              "excluded_files": [], "shared_roms": [], "core_aliases": [], "deferred_launchers": []}
 
     def put(path, spec):
         safe_path(path)
@@ -277,6 +277,12 @@ def build(config, dbs, launchers, previous=None):
         elif "/" in reference or "\\" in reference or ":" in reference:
             raise BuildError("MRA core reference contains an unexpected path")
         core = reference.rsplit("/", 1)[-1]
+        if (config.get("deferred_launchers", {}).get(path) == core
+                and not any(find_core(dbs[name], core) for name in ("ongo", *config["dependency_priority"]))):
+            del files[destination]
+            report["deferred_launchers"].append({"path": path, "destination": destination, "reference": core,
+                                                 "reason": "Required core absent from configured catalogs"})
+            continue
         references[core].append(destination)
         # ZIP alternatives are fallbacks; a group needs at least one catalog entry.
         missing_groups = []
@@ -358,6 +364,7 @@ def build(config, dbs, launchers, previous=None):
                         "mgls": sum(p.endswith(".mgl") for p in files), "ongo_cores": ongo_core_count,
                         "dependency_cores": len(report["external_dependencies"]),
                         "core_aliases": len(report["core_aliases"]),
+                        "deferred_launchers": len(report["deferred_launchers"]),
                         "rom_archives": sum(p.startswith(("games/mame/", "games/hbmame/")) for p in files),
                         "manual_core_launchers": sum(len(r["launchers"]) for r in report["manual_cores"]),
                         "unlisted_rom_launchers": len(report["unlisted_roms"])}

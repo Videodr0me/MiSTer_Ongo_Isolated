@@ -38,6 +38,19 @@ def fixture():
     return config, dbs, launchers
 
 
+def compact_fixture():
+    config, dbs, launchers = fixture()
+    config["deferred_launchers"] = json.loads((SOURCE.parents[1] / "adapter.json").read_text())["deferred_launchers"]
+    paths = ("_Arcade/_alternatives/_Race Drivin'/Race Drivin' (compact, rev 5).mra",
+             "_Arcade/_alternatives/_Race Drivin'/Race Drivin' (compact, rev 5, slapstic-free).mra")
+    mra = b"<misterromdescription><rbf>RaceDrivin_compact</rbf></misterromdescription>"
+    for path in paths:
+        dbs["ongo"]["files"][path] = metadata(mra)
+        launchers[path] = mra, *adapter.verify_launcher(mra, metadata(mra))
+    dbs["ongo"]["files"]["_Arcade/cores/RaceDrivin_cockpit_20261027.rbf"] = metadata(b"cockpit")
+    return config, dbs, launchers, paths
+
+
 class AdapterTests(unittest.TestCase):
     def test_arcade_only_and_original_download_urls(self):
         config, dbs, launchers = fixture()
@@ -74,6 +87,95 @@ class AdapterTests(unittest.TestCase):
         launchers["_Arcade/Example.mra"] = data, xml, "Unknown"
         with self.assertRaisesRegex(adapter.BuildError, "Unresolved"):
             adapter.build(config, dbs, launchers)
+
+    def test_only_reviewed_compact_launchers_are_deferred_and_reported(self):
+        config, dbs, launchers, paths = compact_fixture()
+        self.assertEqual(config["deferred_launchers"], {p: "RaceDrivin_compact" for p in paths})
+        result, report, _ = adapter.build(config, dbs, launchers)
+        for path in paths:
+            self.assertNotIn("_Ongo/" + path, result["files"])
+        self.assertIn("_Ongo/_Arcade/Example.mra", result["files"])
+        self.assertIn("_Ongo/cores/RaceDrivin_cockpit_20261027.rbf", result["files"])
+        self.assertEqual(report["counts"]["deferred_launchers"], 2)
+        self.assertEqual(report["counts"]["mras"], 1)
+        self.assertEqual(report["deferred_launchers"], [
+            {"path": path, "destination": "_Ongo/" + path, "reference": "RaceDrivin_compact",
+             "reason": "Required core absent from configured catalogs"} for path in paths])
+
+    def test_deferred_launchers_return_when_a_matching_core_is_available(self):
+        for source in ("ongo", "official"):
+            with self.subTest(source=source):
+                config, dbs, launchers, paths = compact_fixture()
+                before, _, _ = adapter.build(config, dbs, launchers)
+                core = "_Arcade/cores/RaceDrivin_compact_20261128.rbf"
+                dbs[source]["files"][core] = metadata(b"compact")
+                result, report, _ = adapter.build(config, dbs, launchers, before)
+                self.assertIn("_Ongo/cores/RaceDrivin_compact_20261128.rbf", result["files"])
+                self.assertEqual(report["deferred_launchers"], [])
+                for path in paths:
+                    spec = result["files"]["_Ongo/" + path]
+                    self.assertEqual(spec["hash"], dbs["ongo"]["files"][path]["hash"])
+                    self.assertEqual(spec["url"], adapter.source_url(dbs["ongo"], path, dbs["ongo"]["files"][path]))
+
+    def test_deferred_launchers_return_when_upstream_reference_is_corrected(self):
+        config, dbs, launchers, paths = compact_fixture()
+        mra = b"<misterromdescription><rbf>Example</rbf></misterromdescription>"
+        for path in paths:
+            dbs["ongo"]["files"][path] = metadata(mra)
+            launchers[path] = mra, *adapter.verify_launcher(mra, metadata(mra))
+        result, report, _ = adapter.build(config, dbs, launchers)
+        self.assertEqual(report["deferred_launchers"], [])
+        for path in paths:
+            self.assertIn("_Ongo/" + path, result["files"])
+
+    def test_deferral_does_not_cover_unreviewed_paths_or_references(self):
+        for change in ("path", "reference"):
+            with self.subTest(change=change):
+                config, dbs, launchers, paths = compact_fixture()
+                path = "_Arcade/Unreviewed compact.mra" if change == "path" else paths[0]
+                reference = "RaceDrivin_compact" if change == "path" else "OtherMissingCore"
+                mra = ("<misterromdescription><rbf>" + reference + "</rbf></misterromdescription>").encode()
+                dbs["ongo"]["files"][path] = metadata(mra)
+                launchers[path] = mra, *adapter.verify_launcher(mra, metadata(mra))
+                with self.assertRaisesRegex(adapter.BuildError, "Unresolved"):
+                    adapter.build(config, dbs, launchers)
+
+    def test_deferral_requires_a_nonempty_matching_core_to_end(self):
+        for filename, data in (("RaceDrivin_compact_20261128.rbf", b""),
+                               ("RaceDrivin_compact2_20261128.rbf", b"different core")):
+            with self.subTest(filename=filename):
+                config, dbs, launchers, paths = compact_fixture()
+                dbs["ongo"]["files"]["_Arcade/cores/" + filename] = metadata(data)
+                _, report, _ = adapter.build(config, dbs, launchers)
+                self.assertEqual(report["counts"]["deferred_launchers"], 2)
+
+    def test_deferral_preserves_restricted_core_and_removal_guards(self):
+        config, dbs, launchers, paths = compact_fixture()
+        core = "_Arcade/cores/RaceDrivin_compact_20261128.rbf"
+        dbs["official"]["files"][core] = metadata(b"restricted", tags=["coinopcollectionbeta"])
+        with self.assertRaisesRegex(adapter.BuildError, "restricted core"):
+            adapter.build(config, dbs, launchers)
+        dbs["official"]["files"][core] = metadata(b"public")
+        before, _, _ = adapter.build(config, dbs, launchers)
+        del dbs["official"]["files"][core]
+        with self.assertRaisesRegex(adapter.BuildError, "Large removal"):
+            adapter.build(config, dbs, launchers, before)
+
+    def test_deferred_launchers_still_require_valid_hashes_and_xml(self):
+        for invalid in ("hash", "xml"):
+            with self.subTest(invalid=invalid):
+                config, dbs, launchers, paths = compact_fixture()
+                if invalid == "xml":
+                    dbs["ongo"]["files"][paths[0]] = metadata(b"<malformed>")
+                with tempfile.TemporaryDirectory() as folder:
+                    cache = Path(folder)
+                    for path, (data, _, _) in launchers.items():
+                        spec = dbs["ongo"]["files"][path]
+                        (cache / (spec["hash"] + ".mra")).write_bytes(data)
+                    bad = dbs["ongo"]["files"][paths[0]]
+                    (cache / (bad["hash"] + ".mra")).write_bytes(b"tampered" if invalid == "hash" else b"<malformed>")
+                    with self.assertRaisesRegex(adapter.BuildError, "hash and size" if invalid == "hash" else "Malformed"):
+                        adapter.checked_launchers(dbs["ongo"], cache)
 
     def test_reviewed_core_aliases_preserve_upstream_files(self):
         pairs = (("Arcade-Agress", "bazset_Agress"), ("PlumpPop_BAZSET_B01", "bazset_PlumpPop"),
