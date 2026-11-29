@@ -4,12 +4,12 @@
     "core_aliases": 0,
     "deferred_launchers": 2,
     "dependency_cores": 18,
-    "files": 3011,
+    "files": 3038,
     "manual_core_launchers": 47,
     "mgls": 1,
-    "mras": 1737,
-    "ongo_cores": 186,
-    "rom_archives": 1064,
+    "mras": 1762,
+    "ongo_cores": 187,
+    "rom_archives": 1065,
     "unlisted_rom_launchers": 0
   },
   "database_id": "Videodr0me/MiSTer_Ongo_Isolated",
@@ -321,8 +321,8 @@
     },
     "distribution": {
       "db_id": "distribution_mister",
-      "sha256": "1b92509177d65b53facabcbf05de04d6c6c953b983db49f2a65fb191b3c2a329",
-      "timestamp": 1795872960,
+      "sha256": "c4ce1a40703fb247ec4fb0eecd34d2b15d974097b93ba49e6dfb04c71e24916c",
+      "timestamp": 1795900816,
       "url": "https://raw.githubusercontent.com/theypsilon/MultiDatabases_MiSTer/db/distribution-mister-pinned-linux/db.json.zip"
     },
     "jtcores": {
@@ -333,8 +333,8 @@
     },
     "ongo": {
       "db_id": "OngoGablogian/MiSTer_Ongo",
-      "sha256": "55c6546492f15be6ae401027656fc9d060afedac261f91d257f93aa384b00b78",
-      "timestamp": 1795727727,
+      "sha256": "bf0390551bccabc63b061f67d259adb97fab21faffc24b70f3f341a30f6ce3ce",
+      "timestamp": 1795898927,
       "url": "https://raw.githubusercontent.com/OngoGablogian/MiSTer_Ongo/db/db.json.zip"
     },
     "roms": {
