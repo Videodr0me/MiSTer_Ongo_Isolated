@@ -1,13 +1,59 @@
 {
+  "collections": {
+    "jlrh": {
+      "counts": {
+        "core_aliases": 0,
+        "cores": 47,
+        "deferred_launchers": 0,
+        "excluded_files": 1,
+        "external_dependencies": 0,
+        "manual_cores": 0,
+        "mgls": 0,
+        "mras": 102,
+        "shared_roms": 0,
+        "source_cores": 47,
+        "unlisted_roms": 0
+      },
+      "directory": "_Isolated_jlrh",
+      "excluded_files": [
+        {
+          "path": "_Arcade/cores/.gitkeep",
+          "reason": "Empty packaging marker"
+        }
+      ],
+      "shared_roms": [],
+      "source": "jlrh"
+    },
+    "ongo": {
+      "counts": {
+        "core_aliases": 0,
+        "cores": 205,
+        "deferred_launchers": 2,
+        "excluded_files": 0,
+        "external_dependencies": 18,
+        "manual_cores": 1,
+        "mgls": 1,
+        "mras": 1762,
+        "shared_roms": 0,
+        "source_cores": 187,
+        "unlisted_roms": 0
+      },
+      "directory": "_Isolated_Ongo",
+      "excluded_files": [],
+      "shared_roms": [],
+      "source": "ongo"
+    }
+  },
   "core_aliases": [],
   "counts": {
     "core_aliases": 0,
     "deferred_launchers": 2,
     "dependency_cores": 18,
-    "files": 3038,
+    "files": 3188,
+    "jlrh_cores": 47,
     "manual_core_launchers": 47,
     "mgls": 1,
-    "mras": 1762,
+    "mras": 1864,
     "ongo_cores": 187,
     "rom_archives": 1065,
     "unlisted_rom_launchers": 0
@@ -15,242 +61,247 @@
   "database_id": "Videodr0me/MiSTer_Ongo_Isolated",
   "deferred_launchers": [
     {
-      "destination": "_Ongo/_Arcade/_alternatives/_Race Drivin'/Race Drivin' (compact, rev 5).mra",
+      "destination": "_Isolated_Ongo/_alternatives/_Race Drivin'/Race Drivin' (compact, rev 5).mra",
       "path": "_Arcade/_alternatives/_Race Drivin'/Race Drivin' (compact, rev 5).mra",
       "reason": "Required core absent from configured catalogs",
       "reference": "RaceDrivin_compact"
     },
     {
-      "destination": "_Ongo/_Arcade/_alternatives/_Race Drivin'/Race Drivin' (compact, rev 5, slapstic-free).mra",
+      "destination": "_Isolated_Ongo/_alternatives/_Race Drivin'/Race Drivin' (compact, rev 5, slapstic-free).mra",
       "path": "_Arcade/_alternatives/_Race Drivin'/Race Drivin' (compact, rev 5, slapstic-free).mra",
       "reason": "Required core absent from configured catalogs",
       "reference": "RaceDrivin_compact"
     }
   ],
-  "excluded_files": [],
+  "excluded_files": [
+    {
+      "path": "_Arcade/cores/.gitkeep",
+      "reason": "Empty packaging marker"
+    }
+  ],
   "external_dependencies": [
     {
       "database": "distribution",
-      "destination": "_Ongo/cores/IGSPGM_20260823.rbf",
+      "destination": "_Isolated_Ongo/cores/IGSPGM_20260823.rbf",
       "launchers": [
-        "_Ongo/_Arcade/Cabal PGM.mra",
-        "_Ongo/_Arcade/Chuugokuryuu Pretty Chance [Dragon World Pretty Chance] (V101 09-26-01 10-23-26, Japan).mra",
-        "_Ongo/_Arcade/_alternatives/_Ketsui - Kizuna Jigoku Tachi/Ketsui Deathtiny - Kizuna Jigoku Tachi (Custom Difficulty 2).mra",
-        "_Ongo/_Arcade/_alternatives/_Ketsui - Kizuna Jigoku Tachi/Ketsui Deathtiny - Kizuna Jigoku Tachi (Custom Difficulty 3).mra",
-        "_Ongo/_Arcade/_alternatives/_Ketsui - Kizuna Jigoku Tachi/Ketsui Deathtiny - Kizuna Jigoku Tachi (Custom Difficulty 4).mra",
-        "_Ongo/_Arcade/_alternatives/_Ketsui - Kizuna Jigoku Tachi/Ketsui Deathtiny - Kizuna Jigoku Tachi (Custom Difficulty 5).mra",
-        "_Ongo/_Arcade/_alternatives/_Ketsui - Kizuna Jigoku Tachi/Ketsui Deathtiny - Kizuna Jigoku Tachi (Custom Difficulty 6).mra",
-        "_Ongo/_Arcade/_alternatives/_Ketsui - Kizuna Jigoku Tachi/Ketsui Deathtiny - Kizuna Jigoku Tachi (Custom Difficulty 7).mra",
-        "_Ongo/_Arcade/_alternatives/_Ketsui - Kizuna Jigoku Tachi/Ketsui Deathtiny - Kizuna Jigoku Tachi (Custom Difficulty 8).mra",
-        "_Ongo/_Arcade/_alternatives/_Ketsui - Kizuna Jigoku Tachi/Ketsui Deathtiny - Kizuna Jigoku Tachi (Custom Difficulty 9).mra",
-        "_Ongo/_Arcade/_alternatives/_Ketsui - Kizuna Jigoku Tachi/Ketsui Deathtiny - Kizuna Jigoku Tachi (Super Easy).mra",
-        "_Ongo/_Arcade/_alternatives/_Ketsui - Kizuna Jigoku Tachi/Ketsui Deathtiny - Kizuna Jigoku Tachi (Unknown 02).mra"
+        "_Isolated_Ongo/Cabal PGM.mra",
+        "_Isolated_Ongo/Chuugokuryuu Pretty Chance [Dragon World Pretty Chance] (V101 09-26-01 10-23-26, Japan).mra",
+        "_Isolated_Ongo/_alternatives/_Ketsui - Kizuna Jigoku Tachi/Ketsui Deathtiny - Kizuna Jigoku Tachi (Custom Difficulty 2).mra",
+        "_Isolated_Ongo/_alternatives/_Ketsui - Kizuna Jigoku Tachi/Ketsui Deathtiny - Kizuna Jigoku Tachi (Custom Difficulty 3).mra",
+        "_Isolated_Ongo/_alternatives/_Ketsui - Kizuna Jigoku Tachi/Ketsui Deathtiny - Kizuna Jigoku Tachi (Custom Difficulty 4).mra",
+        "_Isolated_Ongo/_alternatives/_Ketsui - Kizuna Jigoku Tachi/Ketsui Deathtiny - Kizuna Jigoku Tachi (Custom Difficulty 5).mra",
+        "_Isolated_Ongo/_alternatives/_Ketsui - Kizuna Jigoku Tachi/Ketsui Deathtiny - Kizuna Jigoku Tachi (Custom Difficulty 6).mra",
+        "_Isolated_Ongo/_alternatives/_Ketsui - Kizuna Jigoku Tachi/Ketsui Deathtiny - Kizuna Jigoku Tachi (Custom Difficulty 7).mra",
+        "_Isolated_Ongo/_alternatives/_Ketsui - Kizuna Jigoku Tachi/Ketsui Deathtiny - Kizuna Jigoku Tachi (Custom Difficulty 8).mra",
+        "_Isolated_Ongo/_alternatives/_Ketsui - Kizuna Jigoku Tachi/Ketsui Deathtiny - Kizuna Jigoku Tachi (Custom Difficulty 9).mra",
+        "_Isolated_Ongo/_alternatives/_Ketsui - Kizuna Jigoku Tachi/Ketsui Deathtiny - Kizuna Jigoku Tachi (Super Easy).mra",
+        "_Isolated_Ongo/_alternatives/_Ketsui - Kizuna Jigoku Tachi/Ketsui Deathtiny - Kizuna Jigoku Tachi (Unknown 02).mra"
       ],
       "reference": "IGSPGM",
       "source": "_Arcade/cores/IGSPGM_20260823.rbf"
     },
     {
       "database": "distribution",
-      "destination": "_Ongo/cores/Psikyo_20260926.rbf",
+      "destination": "_Isolated_Ongo/cores/Psikyo_20260926.rbf",
       "launchers": [
-        "_Ongo/_Arcade/Strikers 1945 (World) (Visibility Mod) [v1.0].mra",
-        "_Ongo/_Arcade/_alternatives/_Strikers 1945/Strikers 1945 (Japan - World) (Visibility Mod) [v1.0].mra",
-        "_Ongo/_Arcade/_alternatives/_Strikers 1945/Strikers 1945 (Japan) (Visibility Mod) [v1.0].mra",
-        "_Ongo/_Arcade/_alternatives/_Strikers 1945/Strikers 1945 (Japan, unprotected) (Visibility Mod) [v1.0].mra",
-        "_Ongo/_Arcade/_alternatives/_Strikers 1945/Strikers 1945 (Korea) (Visibility Mod) [v1.0].mra",
-        "_Ongo/_Arcade/_alternatives/_Strikers 1945/Strikers 1945 (World, unprotected) (Visibility Mod) [v1.0].mra"
+        "_Isolated_Ongo/Strikers 1945 (World) (Visibility Mod) [v1.0].mra",
+        "_Isolated_Ongo/_alternatives/_Strikers 1945/Strikers 1945 (Japan - World) (Visibility Mod) [v1.0].mra",
+        "_Isolated_Ongo/_alternatives/_Strikers 1945/Strikers 1945 (Japan) (Visibility Mod) [v1.0].mra",
+        "_Isolated_Ongo/_alternatives/_Strikers 1945/Strikers 1945 (Japan, unprotected) (Visibility Mod) [v1.0].mra",
+        "_Isolated_Ongo/_alternatives/_Strikers 1945/Strikers 1945 (Korea) (Visibility Mod) [v1.0].mra",
+        "_Isolated_Ongo/_alternatives/_Strikers 1945/Strikers 1945 (World, unprotected) (Visibility Mod) [v1.0].mra"
       ],
       "reference": "Psikyo",
       "source": "_Arcade/cores/Psikyo_20260926.rbf"
     },
     {
       "database": "distribution",
-      "destination": "_Ongo/cores/PsikyoSH2_20260817.rbf",
+      "destination": "_Isolated_Ongo/cores/PsikyoSH2_20260817.rbf",
       "launchers": [
-        "_Ongo/_Arcade/Strikers 1945 II (Visibility Mod) [v1.0].mra"
+        "_Isolated_Ongo/Strikers 1945 II (Visibility Mod) [v1.0].mra"
       ],
       "reference": "PsikyoSH2",
       "source": "_Arcade/cores/PsikyoSH2_20260817.rbf"
     },
     {
       "database": "distribution",
-      "destination": "_Ongo/cores/Salamander_20260828.rbf",
+      "destination": "_Isolated_Ongo/cores/Salamander_20260828.rbf",
       "launchers": [
-        "_Ongo/_Arcade/Salamander (SP ver. clone Neo).mra",
-        "_Ongo/_Arcade/Salamander (SP ver. clone).mra"
+        "_Isolated_Ongo/Salamander (SP ver. clone Neo).mra",
+        "_Isolated_Ongo/Salamander (SP ver. clone).mra"
       ],
       "reference": "Salamander",
       "source": "_Arcade/cores/Salamander_20260828.rbf"
     },
     {
       "database": "distribution",
-      "destination": "_Ongo/cores/SlapFight_20260713.rbf",
+      "destination": "_Isolated_Ongo/cores/SlapFight_20260713.rbf",
       "launchers": [
-        "_Ongo/_Arcade/Alcon Bootleg (Visibility Mod) [v1.0].mra",
-        "_Ongo/_Arcade/SlapFight Bootleg (Visibility Mod) [v1.0].mra",
-        "_Ongo/_Arcade/Tiger Heli Bootleg (Visibility Mod) [v1.0].mra"
+        "_Isolated_Ongo/Alcon Bootleg (Visibility Mod) [v1.0].mra",
+        "_Isolated_Ongo/SlapFight Bootleg (Visibility Mod) [v1.0].mra",
+        "_Isolated_Ongo/Tiger Heli Bootleg (Visibility Mod) [v1.0].mra"
       ],
       "reference": "SlapFight",
       "source": "_Arcade/cores/SlapFight_20260713.rbf"
     },
     {
       "database": "distribution",
-      "destination": "_Ongo/cores/Cave_20260825.rbf",
+      "destination": "_Isolated_Ongo/cores/Cave_20260825.rbf",
       "launchers": [
-        "_Ongo/_Arcade/Dangun Feveron (No Discomen) [v1.0].mra",
-        "_Ongo/_Arcade/DoDonPachi (Ship Color Hack).mra",
-        "_Ongo/_Arcade/DoDonPachi (Ship Color No BGM).mra",
-        "_Ongo/_Arcade/DoDonPachi Trainer [v1.11].mra"
+        "_Isolated_Ongo/Dangun Feveron (No Discomen) [v1.0].mra",
+        "_Isolated_Ongo/DoDonPachi (Ship Color Hack).mra",
+        "_Isolated_Ongo/DoDonPachi (Ship Color No BGM).mra",
+        "_Isolated_Ongo/DoDonPachi Trainer [v1.11].mra"
       ],
       "reference": "cave",
       "source": "_Arcade/cores/Cave_20260825.rbf"
     },
     {
       "database": "distribution",
-      "destination": "_Ongo/cores/DonkeyKong_20240526.rbf",
+      "destination": "_Isolated_Ongo/cores/DonkeyKong_20240526.rbf",
       "launchers": [
-        "_Ongo/_Arcade/Kana Kong Arcade [v1.01].mra"
+        "_Isolated_Ongo/Kana Kong Arcade [v1.01].mra"
       ],
       "reference": "donkeykong",
       "source": "_Arcade/cores/DonkeyKong_20240526.rbf"
     },
     {
       "database": "coinop",
-      "destination": "_Ongo/cores/fshark_mister_20260917.rbf",
+      "destination": "_Isolated_Ongo/cores/fshark_mister_20260917.rbf",
       "launchers": [
-        "_Ongo/_Arcade/Hishou Zame (Japan) (Visibility Mod) [v1.0].mra",
-        "_Ongo/_Arcade/_alternatives/_Flying Shark/Flying Shark (World) (Visibility Mod) [v1.0].mra",
-        "_Ongo/_Arcade/_alternatives/_Flying Shark/Sky Shark (US, Set 1) (Visibility Mod) [v1.0].mra",
-        "_Ongo/_Arcade/_alternatives/_Flying Shark/Sky Shark (US, Set 2) (Visibility Mod) [v1.0].mra"
+        "_Isolated_Ongo/Hishou Zame (Japan) (Visibility Mod) [v1.0].mra",
+        "_Isolated_Ongo/_alternatives/_Flying Shark/Flying Shark (World) (Visibility Mod) [v1.0].mra",
+        "_Isolated_Ongo/_alternatives/_Flying Shark/Sky Shark (US, Set 1) (Visibility Mod) [v1.0].mra",
+        "_Isolated_Ongo/_alternatives/_Flying Shark/Sky Shark (US, Set 2) (Visibility Mod) [v1.0].mra"
       ],
       "reference": "fshark_mister",
       "source": "_Arcade/cores/fshark_mister_20260917.rbf"
     },
     {
       "database": "jtcores",
-      "destination": "_Ongo/cores/jtbubl.rbf",
+      "destination": "_Isolated_Ongo/cores/jtbubl.rbf",
       "launchers": [
-        "_Ongo/_Arcade/Bubble Bobble Ultra [v1.0].mra"
+        "_Isolated_Ongo/Bubble Bobble Ultra [v1.0].mra"
       ],
       "reference": "jtbubl",
       "source": "_Arcade/cores/jtbubl.rbf"
     },
     {
       "database": "jtcores",
-      "destination": "_Ongo/cores/jtcps15.rbf",
+      "destination": "_Isolated_Ongo/cores/jtcps15.rbf",
       "launchers": [
-        "_Ongo/_Arcade/Warriors of Fate - Special [v1.0].mra"
+        "_Isolated_Ongo/Warriors of Fate - Special [v1.0].mra"
       ],
       "reference": "jtcps15",
       "source": "_Arcade/cores/jtcps15.rbf"
     },
     {
       "database": "jtcores",
-      "destination": "_Ongo/cores/jtcps2.rbf",
+      "destination": "_Isolated_Ongo/cores/jtcps2.rbf",
       "launchers": [
-        "_Ongo/_Arcade/Darkstalkers - The Night Warriors (USA) (Restoration) [RC1].mra",
-        "_Ongo/_Arcade/Marvel Super Heroes Vs. Street Fighter (USA) (Restoration) [RC1].mra",
-        "_Ongo/_Arcade/Marvel Super Heroes Vs. Street Fighter EX (USA) [RC4].mra",
-        "_Ongo/_Arcade/Night Warriors - Darkstalkers' Revenge (USA) (Restoration) [RC1].mra",
-        "_Ongo/_Arcade/Night Warriors 2 - Darkstalkers Revenge (USA) [RC3].mra",
-        "_Ongo/_Arcade/Street Fighter Alpha - Warriors' Dreams (USA) (Restoration) [RC1].mra",
-        "_Ongo/_Arcade/Street Fighter Alpha 2 (USA) (Restoration) [RC2].mra",
-        "_Ongo/_Arcade/Street Fighter Alpha 3 (USA) (Restoration) [RC4].mra",
-        "_Ongo/_Arcade/Street Fighter Alpha Warriors' Dreams EX (USA) [RC2].mra",
-        "_Ongo/_Arcade/Street Fighter Zero 2 Alpha (Asia) (Restoration) [RC2].mra",
-        "_Ongo/_Arcade/Super Street Fighter II EX (USA) [RC12].mra",
-        "_Ongo/_Arcade/Super Street Fighter II Turbo - Grand Master Challenge (USA) (Restoration) [RC4].mra",
-        "_Ongo/_Arcade/Vampire Savior - The Lord of Vampire (USA) (Restoration) [RC2].mra",
-        "_Ongo/_Arcade/Vampire Savior 2 - The Lord of Vampire (USA) [RC3].mra",
-        "_Ongo/_Arcade/_alternatives/_Marvel Super Heroes Vs. Street Fighter/Marvel Super Heroes Vs. Street Fighter (Japan) (Restoration) [RC1].mra",
-        "_Ongo/_Arcade/_alternatives/_Marvel Super Heroes Vs. Street Fighter/Marvel Super Heroes Vs. Street Fighter EX (Japan) [RC4].mra",
-        "_Ongo/_Arcade/_alternatives/_Street Fighter Alpha 2/Street Fighter Zero 2 (Asia) (Restoration) [RC2].mra",
-        "_Ongo/_Arcade/_alternatives/_Street Fighter Alpha 2/Street Fighter Zero 2 (Japan) (Restoration) [RC2].mra",
-        "_Ongo/_Arcade/_alternatives/_Street Fighter Alpha 3/Street Fighter Zero 3 (Japan) (Restoration) [RC4].mra",
-        "_Ongo/_Arcade/_alternatives/_Street Fighter Alpha Warriors' Dreams/Street Fighter Zero EX (Asia) [RC2].mra",
-        "_Ongo/_Arcade/_alternatives/_Street Fighter Alpha Warriors' Dreams/Street Fighter Zero EX (Japan) [RC2].mra",
-        "_Ongo/_Arcade/_alternatives/_Street Fighter Zero/Street Fighter Zero (Asia) (Restoration) [RC1].mra",
-        "_Ongo/_Arcade/_alternatives/_Street Fighter Zero/Street Fighter Zero (Japan) (Restoration) [RC1].mra",
-        "_Ongo/_Arcade/_alternatives/_Super Street Fighter II Turbo/Super Street Fighter II EX (Japan) [RC12].mra"
+        "_Isolated_Ongo/Darkstalkers - The Night Warriors (USA) (Restoration) [RC1].mra",
+        "_Isolated_Ongo/Marvel Super Heroes Vs. Street Fighter (USA) (Restoration) [RC1].mra",
+        "_Isolated_Ongo/Marvel Super Heroes Vs. Street Fighter EX (USA) [RC4].mra",
+        "_Isolated_Ongo/Night Warriors - Darkstalkers' Revenge (USA) (Restoration) [RC1].mra",
+        "_Isolated_Ongo/Night Warriors 2 - Darkstalkers Revenge (USA) [RC3].mra",
+        "_Isolated_Ongo/Street Fighter Alpha - Warriors' Dreams (USA) (Restoration) [RC1].mra",
+        "_Isolated_Ongo/Street Fighter Alpha 2 (USA) (Restoration) [RC2].mra",
+        "_Isolated_Ongo/Street Fighter Alpha 3 (USA) (Restoration) [RC4].mra",
+        "_Isolated_Ongo/Street Fighter Alpha Warriors' Dreams EX (USA) [RC2].mra",
+        "_Isolated_Ongo/Street Fighter Zero 2 Alpha (Asia) (Restoration) [RC2].mra",
+        "_Isolated_Ongo/Super Street Fighter II EX (USA) [RC12].mra",
+        "_Isolated_Ongo/Super Street Fighter II Turbo - Grand Master Challenge (USA) (Restoration) [RC4].mra",
+        "_Isolated_Ongo/Vampire Savior - The Lord of Vampire (USA) (Restoration) [RC2].mra",
+        "_Isolated_Ongo/Vampire Savior 2 - The Lord of Vampire (USA) [RC3].mra",
+        "_Isolated_Ongo/_alternatives/_Marvel Super Heroes Vs. Street Fighter/Marvel Super Heroes Vs. Street Fighter (Japan) (Restoration) [RC1].mra",
+        "_Isolated_Ongo/_alternatives/_Marvel Super Heroes Vs. Street Fighter/Marvel Super Heroes Vs. Street Fighter EX (Japan) [RC4].mra",
+        "_Isolated_Ongo/_alternatives/_Street Fighter Alpha 2/Street Fighter Zero 2 (Asia) (Restoration) [RC2].mra",
+        "_Isolated_Ongo/_alternatives/_Street Fighter Alpha 2/Street Fighter Zero 2 (Japan) (Restoration) [RC2].mra",
+        "_Isolated_Ongo/_alternatives/_Street Fighter Alpha 3/Street Fighter Zero 3 (Japan) (Restoration) [RC4].mra",
+        "_Isolated_Ongo/_alternatives/_Street Fighter Alpha Warriors' Dreams/Street Fighter Zero EX (Asia) [RC2].mra",
+        "_Isolated_Ongo/_alternatives/_Street Fighter Alpha Warriors' Dreams/Street Fighter Zero EX (Japan) [RC2].mra",
+        "_Isolated_Ongo/_alternatives/_Street Fighter Zero/Street Fighter Zero (Asia) (Restoration) [RC1].mra",
+        "_Isolated_Ongo/_alternatives/_Street Fighter Zero/Street Fighter Zero (Japan) (Restoration) [RC1].mra",
+        "_Isolated_Ongo/_alternatives/_Super Street Fighter II Turbo/Super Street Fighter II EX (Japan) [RC12].mra"
       ],
       "reference": "jtcps2",
       "source": "_Arcade/cores/jtcps2.rbf"
     },
     {
       "database": "jtcores",
-      "destination": "_Ongo/cores/jts16b.rbf",
+      "destination": "_Isolated_Ongo/cores/jts16b.rbf",
       "launchers": [
-        "_Ongo/_Arcade/Toryumon DX [v1.0].mra"
+        "_Isolated_Ongo/Toryumon DX [v1.0].mra"
       ],
       "reference": "jts16b",
       "source": "_Arcade/cores/jts16b.rbf"
     },
     {
       "database": "jtcores",
-      "destination": "_Ongo/cores/jttwin16.rbf",
+      "destination": "_Isolated_Ongo/cores/jttwin16.rbf",
       "launchers": [
-        "_Ongo/_Arcade/Gradius II (ver.xh).mra"
+        "_Isolated_Ongo/Gradius II (ver.xh).mra"
       ],
       "reference": "jttwin16",
       "source": "_Arcade/cores/jttwin16.rbf"
     },
     {
       "database": "distribution",
-      "destination": "_Ongo/cores/Pacman_20260625.rbf",
+      "destination": "_Isolated_Ongo/cores/Pacman_20260625.rbf",
       "launchers": [
-        "_Ongo/_Arcade/Chuckie Egg.mra",
-        "_Ongo/_Arcade/Pac-Yuyu Arcade [v1.0].mra",
-        "_Ongo/_Arcade/Pacu Pacu [v1.1].mra",
-        "_Ongo/_Arcade/Pollen Angel.mra"
+        "_Isolated_Ongo/Chuckie Egg.mra",
+        "_Isolated_Ongo/Pac-Yuyu Arcade [v1.0].mra",
+        "_Isolated_Ongo/Pacu Pacu [v1.1].mra",
+        "_Isolated_Ongo/Pollen Angel.mra"
       ],
       "reference": "pacman",
       "source": "_Arcade/cores/Pacman_20260625.rbf"
     },
     {
       "database": "coinop",
-      "destination": "_Ongo/cores/terracresta_20220723.rbf",
+      "destination": "_Isolated_Ongo/cores/terracresta_20220723.rbf",
       "launchers": [
-        "_Ongo/_Arcade/Terra Cresta (YM3526 set 1) (Visibility Mod) [v1.0].mra",
-        "_Ongo/_Arcade/_alternatives/_Terra Cresta/Terra Cresta (YM3526 set 2) (Visibility Mod) [v1.0].mra",
-        "_Ongo/_Arcade/_alternatives/_Terra Cresta/Terra Cresta (YM3526 set 3) (Visibility Mod) [v1.0].mra"
+        "_Isolated_Ongo/Terra Cresta (YM3526 set 1) (Visibility Mod) [v1.0].mra",
+        "_Isolated_Ongo/_alternatives/_Terra Cresta/Terra Cresta (YM3526 set 2) (Visibility Mod) [v1.0].mra",
+        "_Isolated_Ongo/_alternatives/_Terra Cresta/Terra Cresta (YM3526 set 3) (Visibility Mod) [v1.0].mra"
       ],
       "reference": "terracresta",
       "source": "_Arcade/cores/terracresta_20220723.rbf"
     },
     {
       "database": "coinop",
-      "destination": "_Ongo/cores/truxton2_20240517.rbf",
+      "destination": "_Isolated_Ongo/cores/truxton2_20240517.rbf",
       "launchers": [
-        "_Ongo/_Arcade/Truxton II - Tatsujin Oh (Round Select).mra"
+        "_Isolated_Ongo/Truxton II - Tatsujin Oh (Round Select).mra"
       ],
       "reference": "truxton2",
       "source": "_Arcade/cores/truxton2_20240517.rbf"
     },
     {
       "database": "coinop",
-      "destination": "_Ongo/cores/twincobr_mister_20260917.rbf",
+      "destination": "_Isolated_Ongo/cores/twincobr_mister_20260917.rbf",
       "launchers": [
-        "_Ongo/_Arcade/Kyukyoku Tiger (Japan, 2P Co-op) (Visibility Mod) [v1.0].mra",
-        "_Ongo/_Arcade/Twin Twist (Japan, 2P Co-Op).mra",
-        "_Ongo/_Arcade/_alternatives/_Twin Cobra/Kyukyoku Tiger (Japan, 1P Set) (Visibility Mod) [v1.0].mra",
-        "_Ongo/_Arcade/_alternatives/_Twin Cobra/Twin Cobra (US) (Visibility Mod) [v1.0].mra",
-        "_Ongo/_Arcade/_alternatives/_Twin Cobra/Twin Cobra (World) (Visibility Mod) [v1.0].mra",
-        "_Ongo/_Arcade/_alternatives/_Twin Twist/Twin Twist (Japan, 1P Set).mra",
-        "_Ongo/_Arcade/_alternatives/_Twin Twist/Twin Twist (US).mra",
-        "_Ongo/_Arcade/_alternatives/_Twin Twist/Twin Twist (World).mra"
+        "_Isolated_Ongo/Kyukyoku Tiger (Japan, 2P Co-op) (Visibility Mod) [v1.0].mra",
+        "_Isolated_Ongo/Twin Twist (Japan, 2P Co-Op).mra",
+        "_Isolated_Ongo/_alternatives/_Twin Cobra/Kyukyoku Tiger (Japan, 1P Set) (Visibility Mod) [v1.0].mra",
+        "_Isolated_Ongo/_alternatives/_Twin Cobra/Twin Cobra (US) (Visibility Mod) [v1.0].mra",
+        "_Isolated_Ongo/_alternatives/_Twin Cobra/Twin Cobra (World) (Visibility Mod) [v1.0].mra",
+        "_Isolated_Ongo/_alternatives/_Twin Twist/Twin Twist (Japan, 1P Set).mra",
+        "_Isolated_Ongo/_alternatives/_Twin Twist/Twin Twist (US).mra",
+        "_Isolated_Ongo/_alternatives/_Twin Twist/Twin Twist (World).mra"
       ],
       "reference": "twincobr_mister",
       "source": "_Arcade/cores/twincobr_mister_20260917.rbf"
     },
     {
       "database": "coinop",
-      "destination": "_Ongo/cores/zerowing_20240404.rbf",
+      "destination": "_Isolated_Ongo/cores/zerowing_20240404.rbf",
       "launchers": [
-        "_Ongo/_Arcade/Out Zone (Visibility Mod) [v1.0].mra",
-        "_Ongo/_Arcade/_alternatives/_Out Zone/Out Zone (Harder) (Visibility Mod) [v1.0].mra",
-        "_Ongo/_Arcade/_alternatives/_Out Zone/Out Zone (Old Set) (Visibility Mod) [v1.0].mra",
-        "_Ongo/_Arcade/_alternatives/_Out Zone/Out Zone (Older set) (Visibility Mod) [v1.0].mra",
-        "_Ongo/_Arcade/_alternatives/_Out Zone/Out Zone (Zero Wing TP-015 PCB Conversion) (Visibility Mod) [v1.0].mra"
+        "_Isolated_Ongo/Out Zone (Visibility Mod) [v1.0].mra",
+        "_Isolated_Ongo/_alternatives/_Out Zone/Out Zone (Harder) (Visibility Mod) [v1.0].mra",
+        "_Isolated_Ongo/_alternatives/_Out Zone/Out Zone (Old Set) (Visibility Mod) [v1.0].mra",
+        "_Isolated_Ongo/_alternatives/_Out Zone/Out Zone (Older set) (Visibility Mod) [v1.0].mra",
+        "_Isolated_Ongo/_alternatives/_Out Zone/Out Zone (Zero Wing TP-015 PCB Conversion) (Visibility Mod) [v1.0].mra"
       ],
       "reference": "zerowing_20240404",
       "source": "_Arcade/cores/zerowing_20240404.rbf"
@@ -258,55 +309,55 @@
   ],
   "manual_cores": [
     {
-      "instructions": "Obtain Raki's CV1000 core separately and place its RBF in _Ongo/cores.",
+      "instructions": "Obtain Raki's CV1000 core separately and place its RBF in _Isolated_Ongo/cores.",
       "launchers": [
-        "_Ongo/_Arcade/_Cave CV1000/Akai Katana (Japan, 2010- 8-13 MASTER VER.).mra",
-        "_Ongo/_Arcade/_Cave CV1000/Deathsmiles (Japan, 2007-10-09 MASTER VER).mra",
-        "_Ongo/_Arcade/_Cave CV1000/Deathsmiles MegaBlack Label (Japan, 2008-10-06 MEGABLACK LABEL VER).mra",
-        "_Ongo/_Arcade/_Cave CV1000/DoDonPachi Dai-Fukkatsu Black Label (Japan, 2010-1-18 BLACK LABEL).mra",
-        "_Ongo/_Arcade/_Cave CV1000/DoDonPachi Dai-Fukkatsu Ver 1.5 (Japan, 2008-06-23 MASTER VER 1.5).mra",
-        "_Ongo/_Arcade/_Cave CV1000/DoDonPachi SaiDaiOuJou (Japan, 2012- 4-20).mra",
-        "_Ongo/_Arcade/_Cave CV1000/Espgaluda II (Japan, 2005-11-14.MASTER VER.).mra",
-        "_Ongo/_Arcade/_Cave CV1000/Ibara (Japan, 2005-03-22 MASTER VER.., '06. 3. 7 ver.).mra",
-        "_Ongo/_Arcade/_Cave CV1000/Ibara Kuro Black Label (Japan, 2006-02-06. MASTER VER.).mra",
-        "_Ongo/_Arcade/_Cave CV1000/Ibara Kuro Black Label - Show Time (2026-10-12).mra",
-        "_Ongo/_Arcade/_Cave CV1000/Medal Mahjong Moukari Bancho (Japan, 2007-06-05 MASTER VER.).mra",
-        "_Ongo/_Arcade/_Cave CV1000/Muchi Muchi Pork! (Japan, 2007- 4-17 MASTER VER.).mra",
-        "_Ongo/_Arcade/_Cave CV1000/Muchi Muchi Pork! Roppaku (2026-10-14 build 15).mra",
-        "_Ongo/_Arcade/_Cave CV1000/Mushihime-Sama (Japan, 2004-10-12.MASTER VER.).mra",
-        "_Ongo/_Arcade/_Cave CV1000/Mushihime-Sama Futari Black Label - Another Ver (World, 2009-11-27 INTERNATIONAL BL).mra",
-        "_Ongo/_Arcade/_Cave CV1000/Mushihime-Sama Futari Ver 1.5 (Japan, 2006-12-8.MASTER VER. 1.54.).mra",
-        "_Ongo/_Arcade/_Cave CV1000/Mushihime-Sama Matsuri Ver 1.5 (Japan, 2011-5-23 CAVEMATSURI VER1.5).mra",
-        "_Ongo/_Arcade/_Cave CV1000/Pink Sweets - Ibara Sorekara (Japan, 2006-04-06 MASTER VER....).mra",
-        "_Ongo/_Arcade/_Cave CV1000/Pink Sweets Rosy Future (2026-10-15).mra",
-        "_Ongo/_Arcade/_Cave CV1000/Puzzle! Mushihime-Tama (Japan, 2005-09-09.MASTER VER).mra",
-        "_Ongo/_Arcade/_Cave CV1000/_Cave CV1000 Practice ROMs/Akai Katana (Practice ROM).mra",
-        "_Ongo/_Arcade/_Cave CV1000/_Cave CV1000 Practice ROMs/Deathsmiles (Practice ROM).mra",
-        "_Ongo/_Arcade/_Cave CV1000/_Cave CV1000 Practice ROMs/DoDonPachi Dai-Fukkatsu Black Label (Practice ROM).mra",
-        "_Ongo/_Arcade/_Cave CV1000/_Cave CV1000 Practice ROMs/DoDonPachi Dai-Fukkatsu Ver 1.5 (Practice ROM).mra",
-        "_Ongo/_Arcade/_Cave CV1000/_Cave CV1000 Practice ROMs/DoDonPachi SaiDaiOuJou (Practice ROM).mra",
-        "_Ongo/_Arcade/_Cave CV1000/_Cave CV1000 Practice ROMs/Espgaluda II (Practice ROM).mra",
-        "_Ongo/_Arcade/_Cave CV1000/_Cave CV1000 Practice ROMs/Mushihime-Sama (Practice ROM).mra",
-        "_Ongo/_Arcade/_Cave CV1000/_Cave CV1000 Practice ROMs/Mushihime-Sama Futari Black Label (Practice ROM).mra",
-        "_Ongo/_Arcade/_Cave CV1000/_Cave CV1000 Practice ROMs/Mushihime-Sama Futari Black Label - Another Ver (Practice ROM).mra",
-        "_Ongo/_Arcade/_Cave CV1000/_Cave CV1000 Practice ROMs/Mushihime-Sama Futari Ver 1.5 (Practice ROM).mra",
-        "_Ongo/_Arcade/_Cave CV1000/_Cave CV1000 Practice ROMs/Mushihime-Sama Matsuri Ver 1.5 (Practice ROM).mra",
-        "_Ongo/_Arcade/_Cave CV1000/_alternatives/_DoDonPachi Dai-Fukkatsu/DoDonPachi Dai-Fukkatsu Ver 1.0 (Japan, 2008-05-16 MASTER VER).mra",
-        "_Ongo/_Arcade/_Cave CV1000/_alternatives/_DoDonPachi SaiDaiOuJou/DoDonPachi SaiDaiOuJou & Knuckles (CaveDwellers Hack).mra",
-        "_Ongo/_Arcade/_Cave CV1000/_alternatives/_Espgaluda II/Espgaluda II (Japan, 2005-11-14 MASTER VER, newer CV1000-B PCB).mra",
-        "_Ongo/_Arcade/_Cave CV1000/_alternatives/_Espgaluda II/Espgaluda II (Japan, 2005-11-14 MASTER VER, original CV1000-B PCB).mra",
-        "_Ongo/_Arcade/_Cave CV1000/_alternatives/_Ibara Kuro Black Label/Ibara Kuro Black Label (Japan, 2006-02-06 MASTER VER.).mra",
-        "_Ongo/_Arcade/_Cave CV1000/_alternatives/_Ibara/Ibara (Japan, 2005-03-22 MASTER VER..).mra",
-        "_Ongo/_Arcade/_Cave CV1000/_alternatives/_Mushihime-Sama Futari Black Label/Mushihime-Sama Futari Black Label (Japan, 2007-12-11 BLACK LABEL VER).mra",
-        "_Ongo/_Arcade/_Cave CV1000/_alternatives/_Mushihime-Sama Futari/Mushihime-Sama Futari Ver 1.0 (Japan, 2006-10-23 MASTER VER.).mra",
-        "_Ongo/_Arcade/_Cave CV1000/_alternatives/_Mushihime-Sama Futari/Mushihime-Sama Futari Ver 1.5 (Japan, 2006-12-8 MASTER VER 1.54).mra",
-        "_Ongo/_Arcade/_Cave CV1000/_alternatives/_Mushihime-Sama/Mushihime-Sama (Japan, 2004-10-12 MASTER VER).mra",
-        "_Ongo/_Arcade/_Cave CV1000/_alternatives/_Mushihime-Sama/Mushihime-Sama (Japan, 2004-10-12 MASTER VER.).mra",
-        "_Ongo/_Arcade/_Cave CV1000/_alternatives/_Pink Sweets - Ibara Sorekara/Pink Sweets - Ibara Sorekara (Japan, 2006-04-06 MASTER VER.).mra",
-        "_Ongo/_Arcade/_Cave CV1000/_alternatives/_Pink Sweets - Ibara Sorekara/Pink Sweets - Ibara Sorekara (Japan, 2006-04-06 MASTER VER...).mra",
-        "_Ongo/_Arcade/_Cave CV1000/_alternatives/_Pink Sweets - Ibara Sorekara/Pink Sweets - Ibara Sorekara (Japan, 2006-xx-xx MASTER VER.).mra",
-        "_Ongo/_Arcade/_Cave CV1000/_alternatives/_Pink Sweets - Ibara Sorekara/Pink Sweets - Suicide Club (2017-10-31 SUICIDECLUB VER., bootleg).mra",
-        "_Ongo/_Arcade/_Cave CV1000/_alternatives/_Puzzle! Mushihime-Tama/Puzzle! Mushihime-Tama (Japan, 2005-09-09 MASTER VER).mra"
+        "_Isolated_Ongo/_Cave CV1000/Akai Katana (Japan, 2010- 8-13 MASTER VER.).mra",
+        "_Isolated_Ongo/_Cave CV1000/Deathsmiles (Japan, 2007-10-09 MASTER VER).mra",
+        "_Isolated_Ongo/_Cave CV1000/Deathsmiles MegaBlack Label (Japan, 2008-10-06 MEGABLACK LABEL VER).mra",
+        "_Isolated_Ongo/_Cave CV1000/DoDonPachi Dai-Fukkatsu Black Label (Japan, 2010-1-18 BLACK LABEL).mra",
+        "_Isolated_Ongo/_Cave CV1000/DoDonPachi Dai-Fukkatsu Ver 1.5 (Japan, 2008-06-23 MASTER VER 1.5).mra",
+        "_Isolated_Ongo/_Cave CV1000/DoDonPachi SaiDaiOuJou (Japan, 2012- 4-20).mra",
+        "_Isolated_Ongo/_Cave CV1000/Espgaluda II (Japan, 2005-11-14.MASTER VER.).mra",
+        "_Isolated_Ongo/_Cave CV1000/Ibara (Japan, 2005-03-22 MASTER VER.., '06. 3. 7 ver.).mra",
+        "_Isolated_Ongo/_Cave CV1000/Ibara Kuro Black Label (Japan, 2006-02-06. MASTER VER.).mra",
+        "_Isolated_Ongo/_Cave CV1000/Ibara Kuro Black Label - Show Time (2026-10-12).mra",
+        "_Isolated_Ongo/_Cave CV1000/Medal Mahjong Moukari Bancho (Japan, 2007-06-05 MASTER VER.).mra",
+        "_Isolated_Ongo/_Cave CV1000/Muchi Muchi Pork! (Japan, 2007- 4-17 MASTER VER.).mra",
+        "_Isolated_Ongo/_Cave CV1000/Muchi Muchi Pork! Roppaku (2026-10-14 build 15).mra",
+        "_Isolated_Ongo/_Cave CV1000/Mushihime-Sama (Japan, 2004-10-12.MASTER VER.).mra",
+        "_Isolated_Ongo/_Cave CV1000/Mushihime-Sama Futari Black Label - Another Ver (World, 2009-11-27 INTERNATIONAL BL).mra",
+        "_Isolated_Ongo/_Cave CV1000/Mushihime-Sama Futari Ver 1.5 (Japan, 2006-12-8.MASTER VER. 1.54.).mra",
+        "_Isolated_Ongo/_Cave CV1000/Mushihime-Sama Matsuri Ver 1.5 (Japan, 2011-5-23 CAVEMATSURI VER1.5).mra",
+        "_Isolated_Ongo/_Cave CV1000/Pink Sweets - Ibara Sorekara (Japan, 2006-04-06 MASTER VER....).mra",
+        "_Isolated_Ongo/_Cave CV1000/Pink Sweets Rosy Future (2026-10-15).mra",
+        "_Isolated_Ongo/_Cave CV1000/Puzzle! Mushihime-Tama (Japan, 2005-09-09.MASTER VER).mra",
+        "_Isolated_Ongo/_Cave CV1000/_Cave CV1000 Practice ROMs/Akai Katana (Practice ROM).mra",
+        "_Isolated_Ongo/_Cave CV1000/_Cave CV1000 Practice ROMs/Deathsmiles (Practice ROM).mra",
+        "_Isolated_Ongo/_Cave CV1000/_Cave CV1000 Practice ROMs/DoDonPachi Dai-Fukkatsu Black Label (Practice ROM).mra",
+        "_Isolated_Ongo/_Cave CV1000/_Cave CV1000 Practice ROMs/DoDonPachi Dai-Fukkatsu Ver 1.5 (Practice ROM).mra",
+        "_Isolated_Ongo/_Cave CV1000/_Cave CV1000 Practice ROMs/DoDonPachi SaiDaiOuJou (Practice ROM).mra",
+        "_Isolated_Ongo/_Cave CV1000/_Cave CV1000 Practice ROMs/Espgaluda II (Practice ROM).mra",
+        "_Isolated_Ongo/_Cave CV1000/_Cave CV1000 Practice ROMs/Mushihime-Sama (Practice ROM).mra",
+        "_Isolated_Ongo/_Cave CV1000/_Cave CV1000 Practice ROMs/Mushihime-Sama Futari Black Label (Practice ROM).mra",
+        "_Isolated_Ongo/_Cave CV1000/_Cave CV1000 Practice ROMs/Mushihime-Sama Futari Black Label - Another Ver (Practice ROM).mra",
+        "_Isolated_Ongo/_Cave CV1000/_Cave CV1000 Practice ROMs/Mushihime-Sama Futari Ver 1.5 (Practice ROM).mra",
+        "_Isolated_Ongo/_Cave CV1000/_Cave CV1000 Practice ROMs/Mushihime-Sama Matsuri Ver 1.5 (Practice ROM).mra",
+        "_Isolated_Ongo/_Cave CV1000/_alternatives/_DoDonPachi Dai-Fukkatsu/DoDonPachi Dai-Fukkatsu Ver 1.0 (Japan, 2008-05-16 MASTER VER).mra",
+        "_Isolated_Ongo/_Cave CV1000/_alternatives/_DoDonPachi SaiDaiOuJou/DoDonPachi SaiDaiOuJou & Knuckles (CaveDwellers Hack).mra",
+        "_Isolated_Ongo/_Cave CV1000/_alternatives/_Espgaluda II/Espgaluda II (Japan, 2005-11-14 MASTER VER, newer CV1000-B PCB).mra",
+        "_Isolated_Ongo/_Cave CV1000/_alternatives/_Espgaluda II/Espgaluda II (Japan, 2005-11-14 MASTER VER, original CV1000-B PCB).mra",
+        "_Isolated_Ongo/_Cave CV1000/_alternatives/_Ibara Kuro Black Label/Ibara Kuro Black Label (Japan, 2006-02-06 MASTER VER.).mra",
+        "_Isolated_Ongo/_Cave CV1000/_alternatives/_Ibara/Ibara (Japan, 2005-03-22 MASTER VER..).mra",
+        "_Isolated_Ongo/_Cave CV1000/_alternatives/_Mushihime-Sama Futari Black Label/Mushihime-Sama Futari Black Label (Japan, 2007-12-11 BLACK LABEL VER).mra",
+        "_Isolated_Ongo/_Cave CV1000/_alternatives/_Mushihime-Sama Futari/Mushihime-Sama Futari Ver 1.0 (Japan, 2006-10-23 MASTER VER.).mra",
+        "_Isolated_Ongo/_Cave CV1000/_alternatives/_Mushihime-Sama Futari/Mushihime-Sama Futari Ver 1.5 (Japan, 2006-12-8 MASTER VER 1.54).mra",
+        "_Isolated_Ongo/_Cave CV1000/_alternatives/_Mushihime-Sama/Mushihime-Sama (Japan, 2004-10-12 MASTER VER).mra",
+        "_Isolated_Ongo/_Cave CV1000/_alternatives/_Mushihime-Sama/Mushihime-Sama (Japan, 2004-10-12 MASTER VER.).mra",
+        "_Isolated_Ongo/_Cave CV1000/_alternatives/_Pink Sweets - Ibara Sorekara/Pink Sweets - Ibara Sorekara (Japan, 2006-04-06 MASTER VER.).mra",
+        "_Isolated_Ongo/_Cave CV1000/_alternatives/_Pink Sweets - Ibara Sorekara/Pink Sweets - Ibara Sorekara (Japan, 2006-04-06 MASTER VER...).mra",
+        "_Isolated_Ongo/_Cave CV1000/_alternatives/_Pink Sweets - Ibara Sorekara/Pink Sweets - Ibara Sorekara (Japan, 2006-xx-xx MASTER VER.).mra",
+        "_Isolated_Ongo/_Cave CV1000/_alternatives/_Pink Sweets - Ibara Sorekara/Pink Sweets - Suicide Club (2017-10-31 SUICIDECLUB VER., bootleg).mra",
+        "_Isolated_Ongo/_Cave CV1000/_alternatives/_Puzzle! Mushihime-Tama/Puzzle! Mushihime-Tama (Japan, 2005-09-09 MASTER VER).mra"
       ],
       "reference": "ikacore_CV1k"
     }
@@ -321,9 +372,15 @@
     },
     "distribution": {
       "db_id": "distribution_mister",
-      "sha256": "1e40689f7c4815a8dac5558b756bf4c27ff661ff34ca991de7ad885a65ce4e38",
-      "timestamp": 1795978479,
+      "sha256": "59e6ba25d656d2239e6ba03a71c416ca3beef8d928d8e2f8207aa835095a24f5",
+      "timestamp": 1796000946,
       "url": "https://raw.githubusercontent.com/theypsilon/MultiDatabases_MiSTer/db/distribution-mister-pinned-linux/db.json.zip"
+    },
+    "jlrh": {
+      "db_id": "jlrh/jlrh-misterfpga-db",
+      "sha256": "0e823c717755a562a55af92355bd9417675365d111db9c98b92968567d968ae9",
+      "timestamp": 1795042106,
+      "url": "https://raw.githubusercontent.com/jlrh/jlrh-misterfpga-db/db/db.json.zip"
     },
     "jtcores": {
       "db_id": "jtcores",
