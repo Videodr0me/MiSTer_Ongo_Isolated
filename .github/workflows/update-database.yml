@@ -8,6 +8,9 @@ on:
     branches: [main]
     paths:
       - adapter.json
+      - UPDATE.txt
+      - README.md
+      - LICENSE.upstream
       - scripts/**
       - tests/**
       - .github/workflows/update-database.yml
@@ -44,11 +47,12 @@ jobs:
           python -B scripts/build_database.py
           --output "${{ runner.temp }}/ongo-published"
           --cache "${{ runner.temp }}/ongo-launchers"
-          --previous-url https://raw.githubusercontent.com/Videodr0me/MiSTer_Ongo_Isolated/db/db.json.zip
+          --repository "$GITHUB_REPOSITORY"
+          --previous-url "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/db/db.json.zip"
       - name: Publish one atomic database update
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: >-
           python -B scripts/publish_database.py
           --output "${{ runner.temp }}/ongo-published"
-          --repository Videodr0me/MiSTer_Ongo_Isolated
+          --repository "$GITHUB_REPOSITORY"

@@ -1,14 +1,16 @@
 {
   "repository": "Videodr0me/MiSTer_Ongo_Isolated",
   "db_id": "Videodr0me/MiSTer_Ongo_Isolated",
-  "menu_root": "_Ongo",
-  "minimum_launchers": 100,
-  "minimum_ongo_cores": 25,
   "maximum_removal_fraction": 0.1,
+  "update_notice": "docs/Isolated Arcade/UPDATE.txt",
   "sources": {
     "ongo": {
       "id": "OngoGablogian/MiSTer_Ongo",
       "url": "https://raw.githubusercontent.com/OngoGablogian/MiSTer_Ongo/db/db.json.zip"
+    },
+    "jlrh": {
+      "id": "jlrh/jlrh-misterfpga-db",
+      "url": "https://raw.githubusercontent.com/jlrh/jlrh-misterfpga-db/db/db.json.zip"
     },
     "distribution": {
       "id": "distribution_mister",
@@ -27,19 +29,33 @@
       "url": "https://raw.githubusercontent.com/zakk4223/ArcadeROMsDB_MiSTer/db/arcade_roms_db.json.zip"
     }
   },
-  "dependency_priority": ["distribution", "jtcores", "coinop"],
-  "game_directories": ["mame", "hbmame", "Battletoads", "kinst", "kinst2"],
-  "core_aliases": {
-    "arcade-agress": "bazset_Agress",
-    "plumppop_bazset_b01": "bazset_PlumpPop",
-    "tee_d_off_bazset": "bazset_TeedOff",
-    "mastkin": "bazset_MastersofKin"
-  },
-  "deferred_launchers": {
-    "_Arcade/_alternatives/_Race Drivin'/Race Drivin' (compact, rev 5).mra": "RaceDrivin_compact",
-    "_Arcade/_alternatives/_Race Drivin'/Race Drivin' (compact, rev 5, slapstic-free).mra": "RaceDrivin_compact"
-  },
-  "manual_cores": {
-    "ikacore_cv1k": "Obtain Raki's CV1000 core separately and place its RBF in _Ongo/cores."
+  "collections": {
+    "ongo": {
+      "source": "ongo",
+      "directory": "_Isolated_Ongo",
+      "minimum_launchers": 100,
+      "minimum_cores": 25,
+      "dependency_priority": ["distribution", "jtcores", "coinop"],
+      "game_directories": ["mame", "hbmame", "Battletoads", "kinst", "kinst2"],
+      "core_aliases": {
+        "arcade-agress": "bazset_Agress",
+        "plumppop_bazset_b01": "bazset_PlumpPop",
+        "tee_d_off_bazset": "bazset_TeedOff",
+        "mastkin": "bazset_MastersofKin"
+      },
+      "deferred_launchers": {
+        "_Arcade/_alternatives/_Race Drivin'/Race Drivin' (compact, rev 5).mra": "RaceDrivin_compact",
+        "_Arcade/_alternatives/_Race Drivin'/Race Drivin' (compact, rev 5, slapstic-free).mra": "RaceDrivin_compact"
+      },
+      "manual_cores": {
+        "ikacore_cv1k": "Obtain Raki's CV1000 core separately and place its RBF in _Isolated_Ongo/cores."
+      }
+    },
+    "jlrh": {
+      "source": "jlrh",
+      "directory": "_Isolated_jlrh",
+      "minimum_launchers": 90,
+      "minimum_cores": 40
+    }
   }
 }

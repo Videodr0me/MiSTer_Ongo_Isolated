@@ -1,0 +1,16 @@
+UPDATE - Isolated Ongo and jlrh arcade collections
+
+Open _Isolated_Ongo or _Isolated_jlrh in the MiSTer menu. Each has its
+own game launchers, alternatives and cores. Both use ROMs in games/mame.
+
+Already using downloader_ongo_isolated.ini? Run Update All as usual.
+Your existing INI picks up both collections automatically. Keep one INI.
+To adopt the new name, rename your copy to downloader_isolated.ini.
+Your settings stay in that file.
+
+Downloader manages the old files it tracked. Copy any personal files you
+want to keep and move any manually installed CV1000 core from _Ongo/cores
+to _Isolated_Ongo/cores. Re-select favorites that use an old path.
+
+If you find this isolated downloader useful, please support my work on
+Buy Me a Coffee: https://buymeacoffee.com/Videodr0me

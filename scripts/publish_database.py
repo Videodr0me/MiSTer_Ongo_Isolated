@@ -9,7 +9,7 @@ from pathlib import Path
 import urllib.error
 import urllib.request
 
-from build_database import BuildError, read_database, safe_path, sha256
+from build_database import BuildError, check_repository, read_database, safe_path, sha256
 
 
 def git_blob_hash(data):
@@ -23,7 +23,9 @@ def main():
     args = parser.parse_args()
     # GitHub's per-repository workflow token is used only in memory.
     token = os.environ.get("GITHUB_TOKEN")
-    if not token or args.repository != "Videodr0me/MiSTer_Ongo_Isolated":
+    config = json.loads((Path(__file__).resolve().parents[1] / "adapter.json").read_text())
+    check_repository(config, args.repository)
+    if not token or args.repository != os.environ.get("GITHUB_REPOSITORY"):
         raise BuildError("Missing workflow token or unexpected publication repository")
 
     def api(path, data=None, method=None):
@@ -45,21 +47,35 @@ def main():
         raise BuildError("Publication tree is unexpectedly large")
     existing = {entry["path"]: entry for entry in tree["tree"] if entry["type"] == "blob"}
     old_blob = api("git/blobs/" + existing["db.json.zip"]["sha"])
-    if sha256(base64.b64decode(old_blob["content"])) != state["previous_manifest_sha256"]:
+    previous = base64.b64decode(old_blob["content"])
+    if sha256(previous) != state["previous_manifest_sha256"]:
         raise BuildError("Published database changed during this build; retry using the new version")
+    base = "https://raw.githubusercontent.com/" + args.repository + "/db/"
+    prior = read_database(previous)
+    if prior.get("db_id") != args.repository or prior.get("db_url") != base + "db.json.zip":
+        raise BuildError("Previous publication identity mismatch")
+    required = {"db.json.zip", "report.json", "README.md", "LICENSE.upstream",
+                "downloader_isolated.ini", "downloader_ongo_isolated.ini"}
+    if not required.issubset(state["files"]):
+        raise BuildError("Incomplete publication")
     generated = {}
     for path, digest in state["files"].items():
         safe_path(path)
-        if path not in ("db.json.zip", "report.json", "README.md", "LICENSE.upstream", "downloader_ongo_isolated.ini") and not (
-                path.startswith("launchers/") and path.endswith(".mgl")):
+        if path not in required and path not in ("launchers/" + digest + ".mgl", "notices/" + digest + ".txt"):
             raise BuildError("Unexpected publication file")
         data = (args.output / path).read_bytes()
         if sha256(data) != digest:
             raise BuildError("Generated publication file changed after validation")
         generated[path] = data
     manifest = read_database(generated["db.json.zip"])
-    if manifest["db_id"] != args.repository:
+    if manifest["db_id"] != args.repository or manifest["db_url"] != base + "db.json.zip":
         raise BuildError("Publication identity mismatch")
+    if generated["downloader_isolated.ini"] != generated["downloader_ongo_isolated.ini"]:
+        raise BuildError("Installer compatibility alias differs")
+    for spec in manifest["files"].values():
+        url = spec["url"]
+        if url.startswith((base + "launchers/", base + "notices/")) and url[len(base):] not in generated:
+            raise BuildError("Missing generated payload")
     changes = []
     for path, data in sorted(generated.items()):
         if existing.get(path, {}).get("sha") == git_blob_hash(data):
@@ -72,7 +88,9 @@ def main():
     # Retain older content-addressed launchers for clients holding an earlier manifest.
     new_tree = api("git/trees", {"base_tree": commit["tree"]["sha"], "tree": changes})
     identity = {"name": "Videodr0me", "email": "22127864+Videodr0me@users.noreply.github.com"}
-    new_commit = api("git/commits", {"message": "Refresh isolated Ongo arcade database",
+    if args.repository != "Videodr0me/MiSTer_Ongo_Isolated":
+        identity = {"name": "github-actions[bot]", "email": "41898282+github-actions[bot]@users.noreply.github.com"}
+    new_commit = api("git/commits", {"message": "Refresh isolated arcade collections",
         "tree": new_tree["sha"], "parents": [head], "author": identity, "committer": identity})
     api("git/refs/heads/db", {"sha": new_commit["sha"], "force": False}, method="PATCH")
     if api("git/ref/heads/db")["object"]["sha"] != new_commit["sha"]:

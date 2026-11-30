@@ -7,8 +7,10 @@ from copy import deepcopy
 import hashlib
 import io
 import json
+import os
 from pathlib import Path, PurePosixPath
 import re
+import tempfile
 import time
 import urllib.error
 import urllib.parse
@@ -124,7 +126,7 @@ def arcade_destination(path, root):
             raise BuildError("Unexpected arcade core layout: " + path)
         return root + "/cores/" + PurePosixPath(path).name
     if path.startswith("_Arcade/") and path.lower().endswith((".mra", ".mgl")):
-        return root + "/" + path
+        return root + "/" + path.removeprefix("_Arcade/")
     raise BuildError("Unexpected arcade file: " + path)
 
 
@@ -181,10 +183,16 @@ def checked_launchers(db, cache):
         safe_path(path)
         spec = translated_spec(db, path, db["files"][path])
         target = cache / (spec["hash"] + PurePosixPath(path).suffix.lower())
-        data = target.read_bytes() if target.exists() else fetch(source_url(db, path, spec), 4 * 1024 * 1024)
+        cached = target.is_file()
+        data = target.read_bytes() if cached else fetch(spec["url"], 4 * 1024 * 1024)
         xml, reference = verify_launcher(data, spec)
-        if not target.exists():
-            target.write_bytes(data)
+        if not cached:
+            with tempfile.NamedTemporaryFile(dir=cache, delete=False) as staged:
+                staged.write(data)
+            try:
+                os.replace(staged.name, target)
+            finally:
+                Path(staged.name).unlink(missing_ok=True)
         return path, (data, xml, reference)
 
     result = {}
@@ -196,69 +204,168 @@ def checked_launchers(db, cache):
     return result
 
 
-def compare_previous(manifest, previous, maximum_removal_fraction):
+def check_repository(config, repository):
+    expected = config["repository"]
+    if (not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9-]*/[A-Za-z0-9_][A-Za-z0-9_.-]*", expected)
+            or expected != config["db_id"] or repository != expected):
+        raise BuildError("Repository and database identity must match")
+
+
+def register(files, folded, path, spec):
+    key = safe_path(path).casefold()
+    if key in folded and (folded[key] != path or files[folded[key]] != spec):
+        raise BuildError("Conflicting destination: " + path)
+    folded[key] = path
+    files[path] = spec
+
+
+def equivalent_source_url(old, new):
+    if old == new:
+        return True
+    parts = [urllib.parse.urlsplit(public_url(url)) for url in (old, new)]
+    if any(part.hostname != "raw.githubusercontent.com" for part in parts):
+        return False
+    left, right = [part.path.lstrip("/").split("/", 3) for part in parts]
+    return (len(left) == len(right) == 4 and left[:2] == right[:2] and left[3] == right[3]
+            and all(re.fullmatch(r"[0-9a-f]{40}", path[2]) for path in (left, right)))
+
+
+def verify_legacy_mgl(old, new, payloads, base):
+    if not new["url"].startswith(base):
+        raise BuildError("Unexpected migrated MGL origin")
+    data = payloads.get(new["url"][len(base):])
+    if data is None:
+        raise BuildError("Missing migrated MGL payload")
+    _, ref = verify_launcher(data, new)
+    target = b"_Isolated_Ongo/cores/Battletoads"
+    if ref.encode() != target or data.count(target) != 1:
+        raise BuildError("Unexpected migrated Battletoads core")
+    before = data.replace(target, b"_Ongo/cores/Battletoads", 1)
+    verify_launcher(before, old)
+    for spec, value in ((old, before), (new, data)):
+        if spec["url"] != base + "launchers/" + sha256(value) + ".mgl":
+            raise BuildError("Unexpected generated MGL content address")
+    ignored = {"url", "hash", "size"}
+    if {k: v for k, v in old.items() if k not in ignored} != {k: v for k, v in new.items() if k not in ignored}:
+        raise BuildError("Migrated MGL metadata changed")
+
+
+def compare_previous(manifest, previous, maximum_removal_fraction, payloads=None):
     if previous is None:
         return
-    if manifest["db_id"] != previous.get("db_id"):
+    if any(manifest[key] != previous.get(key) for key in ("db_id", "db_url")):
         raise BuildError("Database identity changed")
-    before = {p.casefold() for p in previous["files"]}
-    after = {p.casefold() for p in manifest["files"]}
-    removed = before - after
-    if len(removed) > len(before) * maximum_removal_fraction:
-        raise BuildError("Large removal blocked: %d of %d paths" % (len(removed), len(before)))
+    old = previous["files"]
+    current = manifest["files"]
+    before = set(old)
+    legacy = {p for p in before if p.split("/")[0].casefold() == "_ongo"}
+    if legacy and any(p.casefold().startswith("_isolated_") for p in before):
+        raise BuildError("Mixed legacy and isolated layout in previous database")
+    for path in sorted(legacy):
+        if path.startswith("_Ongo/_Arcade/") and path.lower().endswith((".mra", ".mgl")):
+            dest = arcade_destination(path.removeprefix("_Ongo/"), "_Isolated_Ongo")
+        elif path.startswith("_Ongo/cores/"):
+            dest = arcade_destination("_Arcade/" + path.removeprefix("_Ongo/"), "_Isolated_Ongo")
+        else:
+            raise BuildError("Unrecognized legacy path: " + path)
+        if dest in before or dest not in current:
+            raise BuildError("Missing or duplicate migration partner: " + path)
+        was, new = old[path], current[dest]
+        if path == "_Ongo/_Arcade/Battletoads (srg320).mgl":
+            verify_legacy_mgl(was, new, payloads or {}, manifest["db_url"].removesuffix("db.json.zip"))
+        elif (dict(was, url=None) != dict(new, url=None) or not equivalent_source_url(was["url"], new["url"])):
+            raise BuildError("Migrated file or source changed: " + path)
+        before.remove(path)
+        before.add(dest)
+
+    def guard(paths, label):
+        removed = paths.difference(current)
+        if len(removed) > len(paths) * maximum_removal_fraction:
+            raise BuildError("Large removal blocked in %s: %d of %d paths" % (label, len(removed), len(paths)))
+    guard(before, "catalog")
+    for root in {p.split("/")[0] for p in before if p.startswith("_Isolated_")}:
+        group = {p for p in before if p.startswith(root + "/")}
+        guard(group, root)
+        guard({p for p in group if p.lower().endswith((".mra", ".mgl"))}, root + " launchers")
 
 
-def build(config, dbs, launchers, previous=None):
-    root = safe_path(config["menu_root"])
-    if not re.fullmatch(r"_[A-Za-z0-9_-]+", root):
-        raise BuildError("Menu root must be one underscore-prefixed directory")
-    ongo = dbs["ongo"]
-    files, payloads, folded = {}, {}, {}
+def collection_roots(collections):
+    roots = set()
+    if not collections:
+        raise BuildError("At least one arcade collection is required")
+    for name, policy in collections.items():
+        root = policy["directory"]
+        if (not re.fullmatch(r"[a-z0-9][a-z0-9_]*", name)
+                or not re.fullmatch(r"_Isolated_[A-Za-z0-9][A-Za-z0-9_-]*", root)
+                or root.casefold() in roots):
+            raise BuildError("Invalid or duplicate isolated collection directory: " + root)
+        for field in ("minimum_launchers", "minimum_cores"):
+            if type(policy[field]) is not int or policy[field] < 1:
+                raise BuildError("A collection requires positive minimum counts")
+        roots.add(root.casefold())
+
+
+def shared_games(collections, dbs):
+    normal = {p.lstrip("|").casefold(): spec for p, spec in dbs["roms"]["files"].items()}
+    files, folded, shared = {}, {}, {}
+    for key, policy in collections.items():
+        source = dbs[policy["source"]]
+        shared[key] = []
+        allowed = tuple("games/" + safe_path(name) + "/" for name in policy.get("game_directories", []))
+        for path, original in source["files"].items():
+            if not path.startswith(allowed):
+                continue
+            spec = translated_spec(source, path, original)
+            spec["path"] = "pext"
+            other = normal.get(path.casefold())
+            if other is not None:
+                if (spec["hash"], spec["size"]) != (other["hash"], other["size"]):
+                    raise BuildError("ROM conflicts with the standard Arcade ROMs database: " + path)
+                shared[key].append(path)
+            else:
+                register(files, folded, path, spec)
+    archives = {PurePosixPath(p).name.casefold() for p in (*normal, *files)
+                if p.casefold().startswith(("games/mame/", "games/hbmame/"))}
+    return files, archives, shared
+
+
+def build_collection(key, config, dbs, launchers, games, known_roms, repository):
+    root = config["directory"]
+    source = dbs[config["source"]]
+    priority = config.get("dependency_priority", [])
+    manual = config.get("manual_cores", {})
+    files, folded, payloads = {}, {}, {}
     report = {"external_dependencies": [], "manual_cores": [], "unlisted_roms": [],
-              "excluded_files": [], "shared_roms": [], "core_aliases": [], "deferred_launchers": []}
+              "excluded_files": [], "core_aliases": [], "deferred_launchers": []}
 
     def put(path, spec):
-        safe_path(path)
-        key = path.casefold()
-        if key in folded:
-            old_path = folded[key]
-            if old_path != path or files[old_path] != spec:
-                raise BuildError("Conflicting destination: " + path)
-            return
-        folded[key] = path
-        files[path] = spec
+        if key != "ongo" and "tangle" in spec:
+            spec["tangle"] = ["isolated_" + key + "_" + tag for tag in spec["tangle"]]
+        register(files, folded, path, spec)
 
-    allowed_games = tuple("games/" + name + "/" for name in config["game_directories"])
-    normal_roms = {path.lstrip("|").casefold(): spec for path, spec in dbs["roms"]["files"].items()}
-    for path, original in ongo["files"].items():
-        if path.startswith("_Arcade/"):
-            destination = arcade_destination(path, root)
-            if path.lower().endswith(".rbf") and original["size"] == 0:
-                report["excluded_files"].append({"path": path, "reason": "Empty upstream RBF"})
-                continue
-            spec = translated_spec(ongo, path, original)
-            spec["path"] = "internal"
-            put(destination, spec)
-        elif path.startswith(allowed_games):
-            spec = translated_spec(ongo, path, original)
-            spec["path"] = "pext"
-            if path.casefold() in normal_roms:
-                other = normal_roms[path.casefold()]
-                if spec["hash"] != other["hash"] or spec["size"] != other["size"]:
-                    raise BuildError("ROM conflicts with the standard Arcade ROMs database: " + path)
-                report["shared_roms"].append(path)
-                continue
-            put(path, spec)
+    for path, original in source["files"].items():
+        if not path.startswith("_Arcade/"):
+            continue
+        if path == "_Arcade/cores/.gitkeep" and original["size"] == 0 and original["hash"] == hashlib.md5(b"").hexdigest():
+            report["excluded_files"].append({"path": path, "reason": "Empty packaging marker"})
+            continue
+        destination = arcade_destination(path, root)
+        if path.lower().endswith(".rbf") and original["size"] == 0:
+            report["excluded_files"].append({"path": path, "reason": "Empty upstream RBF"})
+            continue
+        spec = translated_spec(source, path, original)
+        spec["path"] = "internal"
+        put(destination, spec)
     if len(launchers) < config["minimum_launchers"]:
-        raise BuildError("Too few upstream arcade launchers")
-    ongo_core_count = sum(p.startswith(root + "/cores/") for p in files)
-    if ongo_core_count < config["minimum_ongo_cores"]:
-        raise BuildError("Too few nonempty upstream arcade cores")
+        raise BuildError("Too few upstream arcade launchers: " + key)
+    core_count = sum(p.startswith(root + "/cores/") for p in files)
+    if core_count < config["minimum_cores"]:
+        raise BuildError("Too few nonempty upstream arcade cores: " + key)
+    expected = {p for p in source["files"] if p.startswith("_Arcade/") and p.lower().endswith((".mra", ".mgl"))}
+    if set(launchers) != expected:
+        raise BuildError("Incomplete launcher verification: " + key)
 
     references = defaultdict(list)
-    known_roms = {PurePosixPath(p).name.casefold() for p in normal_roms}
-    known_roms.update(PurePosixPath(p).name.casefold() for p in files
-                      if p.startswith(("games/mame/", "games/hbmame/")))
     for path, (data, xml, reference) in launchers.items():
         destination = arcade_destination(path, root)
         if path.lower().endswith(".mgl"):
@@ -266,19 +373,19 @@ def build(config, dbs, launchers, previous=None):
             payload_path = "launchers/" + sha256(rewritten) + ".mgl"
             payloads[payload_path] = rewritten
             files[destination].update(hash=hashlib.md5(rewritten).hexdigest(), size=len(rewritten),
-                                      url="https://raw.githubusercontent.com/" + config["repository"] + "/db/" + payload_path)
+                                      url="https://raw.githubusercontent.com/" + repository + "/db/" + payload_path)
             setname = xml.findtext("setname")
             if not setname or "/" in setname or "\\" in setname:
                 raise BuildError("MGL game directory needs review")
             for node in xml.iter("file"):
                 game_path = "games/" + setname + "/" + safe_path(node.attrib["path"])
-                if game_path not in files:
+                if game_path not in games:
                     raise BuildError("MGL game file is not included: " + game_path)
         elif "/" in reference or "\\" in reference or ":" in reference:
             raise BuildError("MRA core reference contains an unexpected path")
         core = reference.rsplit("/", 1)[-1]
         if (config.get("deferred_launchers", {}).get(path) == core
-                and not any(find_core(dbs[name], core) for name in ("ongo", *config["dependency_priority"]))):
+                and not any(find_core(dbs[name], core) for name in (config["source"], *priority))):
             del files[destination]
             report["deferred_launchers"].append({"path": path, "destination": destination, "reference": core,
                                                  "reason": "Required core absent from configured catalogs"})
@@ -296,10 +403,10 @@ def build(config, dbs, launchers, previous=None):
             report["unlisted_roms"].append({"launcher": destination, "zip_alternatives": missing_groups})
 
     for core, users in sorted(references.items()):
-        if find_core(ongo, core):
+        if find_core(source, core):
             continue
         found = None
-        for name in config["dependency_priority"]:
+        for name in priority:
             match = find_core(dbs[name], core)
             if match:
                 found = name, match
@@ -311,7 +418,7 @@ def build(config, dbs, launchers, previous=None):
             if normalized_tags & {"jtbeta", "coinopcollectionbeta", "coinopcollectionalpha"}:
                 raise BuildError("A dependency has become a restricted core: " + core)
             spec["path"] = "internal"
-            spec["tangle"] = sorted(set(spec.get("tangle", [])) | {"ongo_dependency_" + core.lower()})
+            spec["tangle"] = sorted(set(spec.get("tangle", [])) | {key + "_dependency_" + core.lower()})
             destination = arcade_destination(path, root)
             put(destination, spec)
             report["external_dependencies"].append({"reference": core, "database": name,
@@ -319,55 +426,102 @@ def build(config, dbs, launchers, previous=None):
                                                      "launchers": users})
         elif core.casefold() in config.get("core_aliases", {}):
             target = config["core_aliases"][core.casefold()]
-            match = find_core(ongo, target)
+            match = find_core(source, target)
             if not match:
                 raise BuildError("Reviewed core alias target missing: " + core + " -> " + target)
             path, original = match
-            spec = translated_spec(ongo, path, original)
+            spec = translated_spec(source, path, original)
             spec["path"] = "internal"
-            spec["tangle"] = sorted(set(spec.get("tangle", [])) | {"ongo_alias_" + core.casefold()})
+            spec["tangle"] = sorted(set(spec.get("tangle", [])) | {key + "_alias_" + core.casefold()})
             # Supply an exact compatibility filename without changing the upstream MRA or RBF bytes.
             destination = arcade_destination("_Arcade/cores/" + core + ".rbf", root)
             put(destination, spec)
             report["core_aliases"].append({"reference": core, "target_reference": target,
                                            "source": path, "destination": destination, "launchers": users})
-        elif core.casefold() in config["manual_cores"]:
-            report["manual_cores"].append({"reference": core, "instructions": config["manual_cores"][core.casefold()],
+        elif core.casefold() in manual:
+            report["manual_cores"].append({"reference": core, "instructions": manual[core.casefold()],
                                            "launchers": users})
         else:
             raise BuildError("Unresolved core dependency: " + core)
 
     # Assert each automatic reference resolves in the final directory as Main would.
-    for core in references:
+    for core, users in references.items():
         candidates = [p for p in files if p.startswith(root + "/cores/")
                       and core_matches(PurePosixPath(p).name, core)]
-        if not candidates and core.casefold() not in config["manual_cores"]:
+        if not candidates and core.casefold() not in manual:
             raise BuildError("Final core lookup failed: " + core)
+        if any(p.lower().endswith(".mgl") for p in users) and not any(
+                PurePosixPath(p).name.lower().startswith((core.lower() + ".", core.lower() + "_")) for p in candidates):
+            raise BuildError("Final MGL core lookup failed: " + core)
+    counts = {"source_cores": core_count, "cores": sum(p.startswith(root + "/cores/") for p in files),
+              "mras": sum(p.lower().endswith(".mra") for p in files),
+              "mgls": sum(p.lower().endswith(".mgl") for p in files)}
+    return files, report, counts, payloads
+
+
+def build(config, dbs, launchers, previous=None):
+    check_repository(config, config["repository"])
+    collections = config["collections"]
+    collection_roots(collections)
+    files, archives, shared = shared_games(collections, dbs)
+    folded = {p.casefold(): p for p in files}
+    games = set(files)
+    report = {"collections": {}}
+    payloads = {}
+    for key, policy in collections.items():
+        entries, details, counts, blobs = build_collection(
+            key, policy, dbs, launchers[key], games, archives, config["repository"])
+        for path, spec in entries.items():
+            register(files, folded, path, spec)
+        payloads.update(blobs)
+        details["shared_roms"] = shared[key]
+        report["collections"][key] = {"directory": policy["directory"], "source": policy["source"],
+                                      "counts": {**counts, **{k: len(v) for k, v in details.items()}},
+                                      "excluded_files": details["excluded_files"], "shared_roms": details["shared_roms"]}
+        for field, rows in details.items():
+            report.setdefault(field, []).extend(rows)
+
+    base = "https://raw.githubusercontent.com/" + config["repository"] + "/db/"
+    notice = config.get("update_notice")
+    if notice:
+        if not re.fullmatch(r"docs/[A-Za-z0-9 _-]+/[A-Za-z0-9 _-]+\.txt", notice):
+            raise BuildError("Update notice must be a text file under docs")
+        data = (Path(__file__).resolve().parents[1] / "UPDATE.txt").read_text(encoding="utf-8").encode("utf-8")
+        payload = "notices/" + sha256(data) + ".txt"
+        payloads[payload] = data
+        register(files, folded, notice, {"hash": hashlib.md5(data).hexdigest(), "size": len(data),
+                                         "url": base + payload, "tags": ["arcade", "documentation"], "path": "internal"})
     folders = {}
+    folder_names = {}
     for path, spec in files.items():
         for parent in PurePosixPath(path).parents:
             if str(parent) == ".":
                 continue
+            key = str(parent).casefold()
+            if key in folded or folder_names.setdefault(key, str(parent)) != str(parent):
+                raise BuildError("File or case variant conflicts with folder: " + str(parent))
             info = folders.setdefault(str(parent), {"path": spec["path"], "tags": set()})
             if info["path"] != spec["path"]:
                 raise BuildError("Inconsistent storage flags")
             info["tags"].update(spec["tags"])
     for info in folders.values():
         info["tags"] = sorted(info["tags"])
-    manifest = {"db_id": config["db_id"], "db_url": "https://raw.githubusercontent.com/" + config["repository"] + "/db/db.json.zip",
+    manifest = {"db_id": config["db_id"], "db_url": base + "db.json.zip",
                 "v": 1, "timestamp": int(time.time()), "files": files, "folders": folders}
-    compare_previous(manifest, previous, config["maximum_removal_fraction"])
+    compare_previous(manifest, previous, config["maximum_removal_fraction"], payloads)
     if previous and all(manifest[k] == previous.get(k) for k in ("db_id", "db_url", "v", "files", "folders")):
         manifest["timestamp"] = previous["timestamp"]
     report["database_id"] = config["db_id"]
-    report["counts"] = {"files": len(files), "mras": sum(p.endswith(".mra") for p in files),
-                        "mgls": sum(p.endswith(".mgl") for p in files), "ongo_cores": ongo_core_count,
+    report["counts"] = {"files": len(files), "mras": sum(p.lower().endswith(".mra") for p in files),
+                        "mgls": sum(p.lower().endswith(".mgl") for p in files),
                         "dependency_cores": len(report["external_dependencies"]),
                         "core_aliases": len(report["core_aliases"]),
                         "deferred_launchers": len(report["deferred_launchers"]),
                         "rom_archives": sum(p.startswith(("games/mame/", "games/hbmame/")) for p in files),
                         "manual_core_launchers": sum(len(r["launchers"]) for r in report["manual_cores"]),
                         "unlisted_rom_launchers": len(report["unlisted_roms"])}
+    for key, row in report["collections"].items():
+        report["counts"][key + "_cores"] = row["counts"]["source_cores"]
     report["validation_scope"] = "Launcher hashes, XML, destination paths and catalog dependencies. ROM bytes and hardware behavior are not tested."
     return manifest, report, payloads
 
@@ -381,12 +535,12 @@ def write_output(output, manifest, report, payloads, previous_hash):
         archive.writestr(info, json_bytes(manifest))
     contents = {"db.json.zip": buffer.getvalue(), "report.json": json_bytes(report), **payloads}
     contents["LICENSE.upstream"] = (Path(__file__).resolve().parents[1] / "LICENSE.upstream").read_bytes()
-    contents["downloader_ongo_isolated.ini"] = ("[" + manifest["db_id"] + "]\n"
-        "db_url = " + manifest["db_url"] + "\n"
-        "description = Ongo arcade cores in _Ongo\n").encode()
-    contents["README.md"] = ("# Published arcade database\n\n"
-        "Generated from Ongo's arcade collection. See the main branch for installation and source code.\n\n"
-        "See [report.json](report.json) for source identities, external core requirements, and missing ROM catalog entries.\n").encode()
+    installer = ("[" + manifest["db_id"] + "]\n"
+                 "db_url = " + manifest["db_url"] + "\n"
+                 "description = Isolated arcade collections\n").encode()
+    contents["downloader_isolated.ini"] = installer
+    contents["downloader_ongo_isolated.ini"] = installer
+    contents["README.md"] = (Path(__file__).resolve().parents[1] / "README.md").read_text(encoding="utf-8").encode("utf-8")
     for path, data in contents.items():
         target = output / safe_path(path)
         target.parent.mkdir(parents=True, exist_ok=True)
@@ -398,6 +552,7 @@ def write_output(output, manifest, report, payloads, previous_hash):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", type=Path, default=Path(__file__).resolve().parents[1] / "adapter.json")
+    parser.add_argument("--repository", help="Check that the configured identity matches the publishing repository")
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--cache", type=Path, required=True)
     previous_group = parser.add_mutually_exclusive_group(required=True)
@@ -410,6 +565,7 @@ def main():
         if path.resolve() == repo_root or repo_root in path.resolve().parents:
             raise BuildError("Keep generated output and caches outside the source repository")
     config = json.loads(args.config.read_text(encoding="utf-8"))
+    check_repository(config, args.repository or config["repository"])
     previous_bytes = args.previous.read_bytes() if args.previous else fetch(args.previous_url) if args.previous_url else None
     previous = read_database(previous_bytes) if previous_bytes else None
 
@@ -424,7 +580,8 @@ def main():
     with ThreadPoolExecutor(max_workers=5) as executor:
         sources = dict(executor.map(load, config["sources"].items()))
     dbs = {name: value[0] for name, value in sources.items()}
-    launchers = checked_launchers(dbs["ongo"], args.cache)
+    launchers = {key: checked_launchers(dbs[policy["source"]], args.cache)
+                 for key, policy in config["collections"].items()}
     manifest, report, payloads = build(config, dbs, launchers, previous)
     report["sources"] = {name: value[1] for name, value in sources.items()}
     write_output(args.output, manifest, report, payloads, sha256(previous_bytes) if previous_bytes else None)

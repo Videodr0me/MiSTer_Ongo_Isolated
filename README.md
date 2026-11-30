@@ -1,104 +1,79 @@
-# Ongo arcade cores in a separate folder
+# Isolated Ongo and jlrh arcade collections for MiSTer
 
-An arcade-only adapter for [Ongo's MiSTer collection](https://github.com/OngoGablogian/MiSTer_Ongo).
-It keeps Ongo's arcade cores and launchers in a separate `_Ongo` folder on the MiSTer's storage.
-Start **Update All normally**. Its Downloader installs the adapted catalog with normal file tracking and cleanup.
+## **UPDATE**
+
+Open `_Isolated_Ongo` or `_Isolated_jlrh` in the MiSTer menu. Each folder has its own game launchers, `_alternatives/` and `cores/`. The two collections share compatible ROM ZIPs in `games/mame/`. For example, each has its own *Sauro* core and both use the same `sauro.zip`.
+
+**Already using Ongo Isolated?** Run **Scripts > Update All** as usual. Your existing `downloader_ongo_isolated.ini` automatically receives both collections through the same database. You can keep that filename or rename your existing copy to `downloader_isolated.ini` to preserve your settings. Keep just one entry for this database.
+
+| Old location | New location |
+| --- | --- |
+| `_Ongo/_Arcade/` | `_Isolated_Ongo/` |
+| `_Ongo/cores/` | `_Isolated_Ongo/cores/` |
+| jlrh games and cores | `_Isolated_jlrh/` and `_Isolated_jlrh/cores/` |
+
+Downloader installs its tracked files at their new paths and removes its old tracked entries. The first update may download them again. Copy any personal files you want to keep before cleaning up the old folder. If you installed a CV1000 core yourself, copy its RBF into `_Isolated_Ongo/cores/`. Re-select favorites that point to an old path.
+
+To read the [update notice](https://github.com/Videodr0me/MiSTer_Ongo_Isolated/blob/main/UPDATE.txt) on your MiSTer, open **Help > Isolated Arcade > UPDATE.txt** from the main system menu. The on-screen text viewer uses `fb_terminal=1`. You can also open `docs/Isolated Arcade/UPDATE.txt` directly from the card.
+
+If you find this isolated downloader useful, please support my work on [Buy Me a Coffee](https://buymeacoffee.com/Videodr0me).
 
 ## Install
 
-Copy [downloader_ongo_isolated.ini](https://raw.githubusercontent.com/Videodr0me/MiSTer_Ongo_Isolated/db/downloader_ongo_isolated.ini)
-to the root of the MiSTer SD card, alongside `downloader.ini`. Alternatively add:
+1. Copy [downloader_isolated.ini](https://raw.githubusercontent.com/Videodr0me/MiSTer_Ongo_Isolated/db/downloader_isolated.ini) to the root of the MiSTer SD card, alongside `downloader.ini`.
+2. Keep the normal MiSTer distributions and **Arcade ROMs Database** enabled. If you enabled Ongo's or jlrh's standalone database, disable its entry to avoid a second set of launchers in the regular arcade menu. Review the standalone installation's files before choosing to uninstall it.
+3. Run **Scripts > Update All**, then open either collection.
 
-```ini
-[Videodr0me/MiSTer_Ongo_Isolated]
-db_url = https://raw.githubusercontent.com/Videodr0me/MiSTer_Ongo_Isolated/db/db.json.zip
-description = Ongo arcade cores in _Ongo
-```
+The adapter puts Ongo's HBMAME archives in `games/hbmame/`, Battletoads data in `games/Battletoads/` and Killer Instinct disk images in `games/kinst/` and `games/kinst2/`. Game data follows your regular SD/USB preference. The standard Arcade Organizer handles the normal `_Arcade` tree. jlrh's [ROM list](https://github.com/jlrh/jlrh-misterfpga-db/blob/main/ROMS.md) gives the archive and version each game needs.
 
-Keep the normal distributions and **Arcade ROMs Database** enabled. Enable this adapter instead of Ongo's original database;
-using both would install a second set of Ongo launchers in the regular `_Arcade` folder.
-If the original database was previously installed, review its tracked files before uninstalling it; this adapter does not migrate or delete that installation.
+## Games that need extra attention
 
-| Content | Destination |
-| --- | --- |
-| Arcade MRAs and the Battletoads MGL | `_Ongo/_Arcade/` |
-| Arcade RBFs, including required public dependency cores | `_Ongo/cores/` |
-| MAME and HBMAME archives | `games/mame/`, `games/hbmame/` |
-| Battletoads game files | `games/Battletoads/` |
-| Killer Instinct disk images | `games/kinst/`, `games/kinst2/` |
+- **CV1000** needs Raki's separately obtained `ikacore_CV1k` RBF in `_Isolated_Ongo/cores/`.
+- **Race Drivin' Compact** has two launchers waiting for `RaceDrivin_compact`. They return automatically when Ongo or an approved dependency source provides a matching core.
+- If a game asks for a missing archive, check its launcher's ROM requirements. The [catalog report](https://github.com/Videodr0me/MiSTer_Ongo_Isolated/blob/db/report.json) lists known missing archive references, manual cores and deferred games.
 
-Console and computer cores, their ROMs, artwork, filters, presets, scripts, fonts and replacement Main binaries are excluded.
-Game data follows the existing global Downloader storage preferences; this adapter does not change SD/USB selection.
-The ordinary Arcade Organizer continues to handle the regular `_Arcade` tree. This adapter preserves Ongo's own alternatives below `_Ongo/_Arcade`.
+The adapter checks its sources hourly. Update All uses the latest successfully published catalog. Core and ROM downloads come from their original sources. The adapter verifies launcher hashes, XML and core dependencies before publishing. Ongo can use public dependency cores from the standard distribution, JTCORES and Coin-Op Collection. Both collections retain the upstream MRA bytes and RBFs. The generated Battletoads MGL points to its isolated core. See [Ongo's migration notes](https://github.com/OngoGablogian/MiSTer_Ongo#important-info) for the optional exhaustive file-checking setting.
 
-## How updates work
+## Fork this adapter and add another collection
 
-The `main` branch contains the converter and policy. A GitHub Actions job checks upstream hourly (scheduled jobs can be delayed),
-on converter changes, or when manually dispatched. The generated catalog is published on the `db` branch.
-No converter needs to run on the MiSTer. An Update All run uses the most recently published valid catalog.
+1. Fork the repository on GitHub with **Copy the default branch only** selected. Clone your fork. In `adapter.json`, set `repository` and `db_id` to your fork's `OWNER/REPO`.
 
-Only destination paths change for ordinary files. Download URLs, hashes and sizes remain tied to their upstream files.
-Core and ROM binaries are downloaded directly from the original sources and are not mirrored in this repository.
-The Battletoads MGL is generated with its relocated RBF path and a new hash; its game-file references remain unchanged.
+2. Add the source manifest and collection settings to the existing `sources` and `collections` objects. Give your list its own top-level folder and choose minimum counts that fit its catalog. Use the upstream manifest's own ID and URL in this example.
 
-MRAs resolve RBFs in the `cores` directory below the first underscore-prefixed component of their path. For this layout that is
-`_Ongo/cores`, even when the MRA is several subdirectories deeper. Required public cores absent from Ongo's catalog are included there
-from the standard distribution, JTCORES or Coin-Op Collection. The originals in the normal arcade directory are unaffected.
-The adapter uses the same filename prefix/boundary and version-selection rules as MiSTer Main.
+   ```json
+   {
+     "sources": {
+       "mylist": {
+         "id": "UPSTREAM/ARCADE-LIST",
+         "url": "https://raw.githubusercontent.com/UPSTREAM/ARCADE-LIST/db/db.json.zip"
+       }
+     },
+     "collections": {
+       "mylist": {
+         "source": "mylist",
+         "directory": "_Isolated_MyList",
+         "minimum_launchers": 10,
+         "minimum_cores": 2
+       }
+     }
+   }
+   ```
 
-Explicitly reviewed naming mismatches can use the `core_aliases` entries in `adapter.json`.
-When a launcher has no normal matching core, the adapter installs an additional copy of its specified Ongo RBF
-under the exact filename requested by the launcher in `_Ongo/cores`. The original core remains available;
-both copies use the same upstream URL, hash, size and filter tags, and the MRA stays unchanged.
-These compatibility copies are reported in `report.json` and disappear from the catalog once upstream supplies
-a matching filename or corrects the MRA reference. Unlisted mismatches and missing alias targets still block publication.
+3. Keep the list scoped to arcade launchers and cores. Configure any additional shared game directories or public dependency sources explicitly. Preserve upstream credits and licenses. Update the README links and `UPDATE.txt` for your fork. To omit the on-device notice, remove `update_notice` from the configuration.
 
-The converter verifies every launcher against its source hash and parses all launcher XML before publication.
-Unexpected schemas, unsafe paths, destination collisions, conflicting ROM hashes, unresolved new RBF dependencies, or removals
-exceeding 10 percent of the previous catalog block publication. A failed build leaves the previous published catalog available.
-Existing upstream entanglement metadata is retained, and dependency cores receive stable entanglement IDs so Downloader can retain
-the previous version if a replacement download fails. Ordinary upstream removals still follow Downloader's cleanup rules.
+4. For a new fork with no published catalog, run the tests and build the first catalog in an empty directory outside your checkout. Use Python 3.10 or later.
 
-The standard Arcade ROMs catalog is checked for duplicate paths. Byte-identical shared entries are left to that database;
-different hashes block publication for review. ROM downloads are catalog-driven, not discovered by scanning local MRAs.
+   ```sh
+   python -B -m unittest discover -s tests -v
+   python -B scripts/build_database.py --output ../first-db --cache ../launcher-cache --bootstrap
+   ```
 
-## Upstream requirements and limitations
+5. Review `report.json`, the INI and generated payload URLs. They should identify your fork. In `../first-db`, run `git init -b db`. Stage `db.json.zip`, `report.json`, `README.md`, `LICENSE.upstream`, both INIs, and any `launchers/` and `notices/` folders. Keep `.build-state.json` local. Commit the reviewed output and push `db:refs/heads/db` to your fork.
 
-The generated [report.json](https://github.com/Videodr0me/MiSTer_Ongo_Isolated/blob/db/report.json) records exact source manifest hashes,
-dependency cores, compatibility copies, excluded empty files, manually supplied cores, and ROM archive references absent from both catalogs.
-These checks establish catalog consistency; they do not test hardware behavior or verify downloaded ROM contents.
+6. Enable GitHub Actions and run **Update arcade database** with permission to write to your fork's `db` branch. Install `downloader_isolated.ini` from that branch after the workflow succeeds. If you switch an existing installation to your fork, replace its old database entry so only the fork manages these folders. For subsequent local builds use `--previous-url` with your fork's published catalog.
 
-- Race Drivin' (compact, rev 5) and its slapstic-free variant are temporarily omitted while `RaceDrivin_compact`
-  is absent from Ongo and the configured public core catalogs. Both return automatically when a matching nonempty core is available.
-  The exact launcher paths and reasons are listed in `report.json` under `deferred_launchers`. Their source hashes and XML are
-  still checked; this exception applies only to these two paths with that core reference. Other unresolved dependencies still block publication.
-- Ongo's CV1000 MRAs require Raki's separately obtained `ikacore_CV1k` core. Put that RBF in `_Ongo/cores`.
-  The adapter does not obtain or publish it, and does not claim ownership of a manually added RBF.
-- Some upstream MRAs reference archives not listed by Ongo or the standard ROM database. They remain available, with the missing names recorded in the report.
-- Empty upstream RBF placeholders are excluded and reported. An empty core cannot satisfy a launcher dependency.
-- MRAs are preserved byte-for-byte. Their existing metadata, gameplay accuracy and development status remain upstream responsibilities.
-
-Ongo recommends the global `file_checking = 'exhaustive'` setting for file migrations between databases.
-This adapter does not change that global setting. Read [Ongo's notes](https://github.com/OngoGablogian/MiSTer_Ongo#important-info)
-and the [Downloader documentation](https://github.com/MiSTer-devel/Downloader_MiSTer) when choosing it.
-
-## Development
-
-Python 3.10 or newer; standard library only. Keep output and caches outside the source checkout.
-
-```sh
-python -B -m unittest discover -s tests -v
-python -B scripts/build_database.py --output ../ongo-output --cache ../ongo-cache \
-  --previous-url https://raw.githubusercontent.com/Videodr0me/MiSTer_Ongo_Isolated/db/db.json.zip
-```
-
-`--bootstrap` is for a reviewed first publication only. Normal automated updates require the existing published database for removal checks.
-Publication uses GitHub's repository-scoped workflow token with `contents: write`; no personal access token is stored in the repository.
-Content-addressed generated launchers remain on the `db` branch so an older downloaded catalog can still retrieve its launcher bytes.
-The final branch update is atomic and rejects concurrent changes.
+[GitHub's guide to forks](https://docs.github.com/en/pull-requests/how-tos/work-with-forks/fork-a-repo) and [workflow controls](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/disable-and-enable-workflows).
 
 ## Credits
 
-OngoGablogian curates the upstream collection; all original core authors and data providers retain their credits and licenses.
-This repository supplies the adapter code and generated catalog only. The adapter code is MIT licensed.
-The upstream repository's [license notice](LICENSE.upstream) is retained for the adapted launcher and accompanies the published catalog.
+OngoGablogian curates the [Ongo collection](https://github.com/OngoGablogian/MiSTer_Ongo). jlrh publishes the [jlrh arcade ports](https://github.com/jlrh/jlrh-misterfpga-db). The original authors retain their credits and licenses. The adapter code uses the MIT license. The generated catalog includes the [upstream notice for the adapted launcher](https://github.com/Videodr0me/MiSTer_Ongo_Isolated/blob/main/LICENSE.upstream).
