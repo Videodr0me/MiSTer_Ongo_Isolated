@@ -321,8 +321,8 @@
     },
     "distribution": {
       "db_id": "distribution_mister",
-      "sha256": "c95c3d69c6bd3f786695759eefec85747ca6bc5f970618d3087d882103976da2",
-      "timestamp": 1795918844,
+      "sha256": "1e40689f7c4815a8dac5558b756bf4c27ff661ff34ca991de7ad885a65ce4e38",
+      "timestamp": 1795978479,
       "url": "https://raw.githubusercontent.com/theypsilon/MultiDatabases_MiSTer/db/distribution-mister-pinned-linux/db.json.zip"
     },
     "jtcores": {
