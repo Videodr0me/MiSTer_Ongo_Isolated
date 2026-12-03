@@ -366,14 +366,14 @@
   "sources": {
     "coinop": {
       "db_id": "Coin-OpCollection/Distribution-MiSTerFPGA",
-      "sha256": "500c16d337cd5d8dcf59554e5337c4697df224095f9418218a5a9796d8de79b9",
-      "timestamp": 1793646442,
+      "sha256": "c86bcde51007e060fa75845870ff5843b9a9c4db759b148fd8c0f2d62b45c49f",
+      "timestamp": 1796239145,
       "url": "https://raw.githubusercontent.com/Coin-OpCollection/Distribution-MiSTerFPGA/db/db.json.zip"
     },
     "distribution": {
       "db_id": "distribution_mister",
-      "sha256": "f5784d552a4aedfd844a4ad6b90c368c62d9cae0e3fbdfa1168bb8efd219b062",
-      "timestamp": 1796126244,
+      "sha256": "2442a00df28d0c73bd65aa48ac2e60806ffcaad1aafdb330a7ab38ac9a6b3c9e",
+      "timestamp": 1796206190,
       "url": "https://raw.githubusercontent.com/theypsilon/MultiDatabases_MiSTer/db/distribution-mister-pinned-linux/db.json.zip"
     },
     "jlrh": {
@@ -396,8 +396,8 @@
     },
     "roms": {
       "db_id": "arcade_roms_db",
-      "sha256": "758f2bd0d35450c27317e51979beb65b62b5e6f87c246d7c86263e976d11eae0",
-      "timestamp": 1795666460,
+      "sha256": "fd40d881daba7086def81a026f2c5d8ff338d51b312bea204f12968b9e84e929",
+      "timestamp": 1796283449,
       "url": "https://raw.githubusercontent.com/zakk4223/ArcadeROMsDB_MiSTer/db/arcade_roms_db.json.zip"
     }
   },
