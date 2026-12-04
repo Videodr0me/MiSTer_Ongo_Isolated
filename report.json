@@ -34,13 +34,16 @@
         "manual_cores": 1,
         "mgls": 1,
         "mras": 1762,
-        "shared_roms": 0,
+        "shared_roms": 2,
         "source_cores": 187,
         "unlisted_roms": 0
       },
       "directory": "_Isolated_Ongo",
       "excluded_files": [],
-      "shared_roms": [],
+      "shared_roms": [
+        "games/mame/kinst.zip",
+        "games/mame/kinst2.zip"
+      ],
       "source": "ongo"
     }
   },
@@ -49,13 +52,13 @@
     "core_aliases": 0,
     "deferred_launchers": 2,
     "dependency_cores": 18,
-    "files": 3188,
+    "files": 3186,
     "jlrh_cores": 47,
     "manual_core_launchers": 47,
     "mgls": 1,
     "mras": 1864,
     "ongo_cores": 187,
-    "rom_archives": 1065,
+    "rom_archives": 1063,
     "unlisted_rom_launchers": 0
   },
   "database_id": "Videodr0me/MiSTer_Ongo_Isolated",
@@ -362,7 +365,10 @@
       "reference": "ikacore_CV1k"
     }
   ],
-  "shared_roms": [],
+  "shared_roms": [
+    "games/mame/kinst.zip",
+    "games/mame/kinst2.zip"
+  ],
   "sources": {
     "coinop": {
       "db_id": "Coin-OpCollection/Distribution-MiSTerFPGA",
@@ -372,8 +378,8 @@
     },
     "distribution": {
       "db_id": "distribution_mister",
-      "sha256": "85895188852189b73a2b7dad5d2b2a041e8489def0c2fdd7dcffdb1e03b0dcb7",
-      "timestamp": 1796314114,
+      "sha256": "8f25c6081655c2355b6d76d233e4a3d16f8c2a95c6d268d72d1fb2c9c171d5d0",
+      "timestamp": 1796371925,
       "url": "https://raw.githubusercontent.com/theypsilon/MultiDatabases_MiSTer/db/distribution-mister-pinned-linux/db.json.zip"
     },
     "jlrh": {
@@ -384,8 +390,8 @@
     },
     "jtcores": {
       "db_id": "jtcores",
-      "sha256": "a4c7e188436a8cd49fd23d18606e2c5e36f85dd9d148f3e2bcf861af1d8f620d",
-      "timestamp": 1795529414,
+      "sha256": "c918a72a2485cc21f445509f96d2b1f20018c74521141eb55c594b463a9b50cf",
+      "timestamp": 1796403837,
       "url": "https://raw.githubusercontent.com/jotego/jtcores_mister/main/jtbindb.json.zip"
     },
     "ongo": {
@@ -396,8 +402,8 @@
     },
     "roms": {
       "db_id": "arcade_roms_db",
-      "sha256": "9379488936ac51541602cc055de9ed5b598931240e8a7dc8e134c9a410aa0d98",
-      "timestamp": 1796367343,
+      "sha256": "fc9180ff4d7040b3c1c98f334c51e466119e3833a6bae7a3ebd14c4db6c16f63",
+      "timestamp": 1796404206,
       "url": "https://raw.githubusercontent.com/zakk4223/ArcadeROMsDB_MiSTer/db/arcade_roms_db.json.zip"
     }
   },
