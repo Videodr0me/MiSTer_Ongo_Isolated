@@ -27,15 +27,15 @@
     "ongo": {
       "counts": {
         "core_aliases": 0,
-        "cores": 202,
-        "deferred_launchers": 2,
+        "cores": 203,
+        "deferred_launchers": 0,
         "excluded_files": 0,
         "external_dependencies": 18,
         "manual_cores": 1,
         "mgls": 1,
-        "mras": 1755,
+        "mras": 1758,
         "shared_roms": 0,
-        "source_cores": 184,
+        "source_cores": 185,
         "unlisted_roms": 0
       },
       "directory": "_Isolated_Ongo",
@@ -47,32 +47,19 @@
   "core_aliases": [],
   "counts": {
     "core_aliases": 0,
-    "deferred_launchers": 2,
+    "deferred_launchers": 0,
     "dependency_cores": 18,
-    "files": 3146,
+    "files": 3152,
     "jlrh_cores": 47,
     "manual_core_launchers": 47,
     "mgls": 1,
-    "mras": 1857,
-    "ongo_cores": 184,
-    "rom_archives": 1033,
+    "mras": 1860,
+    "ongo_cores": 185,
+    "rom_archives": 1035,
     "unlisted_rom_launchers": 0
   },
   "database_id": "Videodr0me/MiSTer_Ongo_Isolated",
-  "deferred_launchers": [
-    {
-      "destination": "_Isolated_Ongo/_alternatives/_Race Drivin'/Race Drivin' (compact, rev 5).mra",
-      "path": "_Arcade/_alternatives/_Race Drivin'/Race Drivin' (compact, rev 5).mra",
-      "reason": "Required core absent from configured catalogs",
-      "reference": "RaceDrivin_compact"
-    },
-    {
-      "destination": "_Isolated_Ongo/_alternatives/_Race Drivin'/Race Drivin' (compact, rev 5, slapstic-free).mra",
-      "path": "_Arcade/_alternatives/_Race Drivin'/Race Drivin' (compact, rev 5, slapstic-free).mra",
-      "reason": "Required core absent from configured catalogs",
-      "reference": "RaceDrivin_compact"
-    }
-  ],
+  "deferred_launchers": [],
   "excluded_files": [
     {
       "path": "_Arcade/cores/.gitkeep",
@@ -86,6 +73,7 @@
       "launchers": [
         "_Isolated_Ongo/Cabal PGM.mra",
         "_Isolated_Ongo/Chuugokuryuu Pretty Chance [Dragon World Pretty Chance] (V101 09-26-01 10-23-26, Japan).mra",
+        "_Isolated_Ongo/DoDonPachi Dai-Ou-Jou - Blue Label Arrange.mra",
         "_Isolated_Ongo/_alternatives/_Ketsui - Kizuna Jigoku Tachi/Ketsui Deathtiny - Kizuna Jigoku Tachi (Custom Difficulty 2).mra",
         "_Isolated_Ongo/_alternatives/_Ketsui - Kizuna Jigoku Tachi/Ketsui Deathtiny - Kizuna Jigoku Tachi (Custom Difficulty 3).mra",
         "_Isolated_Ongo/_alternatives/_Ketsui - Kizuna Jigoku Tachi/Ketsui Deathtiny - Kizuna Jigoku Tachi (Custom Difficulty 4).mra",
@@ -372,8 +360,8 @@
     },
     "distribution": {
       "db_id": "distribution_mister",
-      "sha256": "929d1702ea886393475f075ace91dc63ceedc1d5597b0ddc580d58089dfcefc8",
-      "timestamp": 1796528700,
+      "sha256": "668da99f707cd0a3c7050c1b1f79a6d9ed7f847dbecf2d42624ece9a2ec69464",
+      "timestamp": 1796561745,
       "url": "https://raw.githubusercontent.com/theypsilon/MultiDatabases_MiSTer/db/distribution-mister-pinned-linux/db.json.zip"
     },
     "jlrh": {
@@ -390,8 +378,8 @@
     },
     "ongo": {
       "db_id": "OngoGablogian/MiSTer_Ongo",
-      "sha256": "d2143d3f2e2fdd9ac521d741712a25e2d3f2c7fd6f6016741b6187fef51f263c",
-      "timestamp": 1796535221,
+      "sha256": "58c99631fc516d905138495ae74fbb384951d57dc6ec0159b40ed7d27715b06e",
+      "timestamp": 1796593865,
       "url": "https://raw.githubusercontent.com/OngoGablogian/MiSTer_Ongo/db/db.json.zip"
     },
     "roms": {
