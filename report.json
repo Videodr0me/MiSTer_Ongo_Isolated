@@ -27,15 +27,15 @@
     "ongo": {
       "counts": {
         "core_aliases": 0,
-        "cores": 205,
+        "cores": 204,
         "deferred_launchers": 0,
         "excluded_files": 0,
         "external_dependencies": 18,
         "manual_cores": 1,
         "mgls": 1,
-        "mras": 1764,
+        "mras": 1759,
         "shared_roms": 0,
-        "source_cores": 187,
+        "source_cores": 186,
         "unlisted_roms": 0
       },
       "directory": "_Isolated_Ongo",
@@ -49,12 +49,12 @@
     "core_aliases": 0,
     "deferred_launchers": 0,
     "dependency_cores": 18,
-    "files": 3162,
+    "files": 3156,
     "jlrh_cores": 47,
     "manual_core_launchers": 47,
     "mgls": 1,
-    "mras": 1866,
-    "ongo_cores": 187,
+    "mras": 1861,
+    "ongo_cores": 186,
     "rom_archives": 1037,
     "unlisted_rom_launchers": 0
   },
@@ -360,8 +360,8 @@
     },
     "distribution": {
       "db_id": "distribution_mister",
-      "sha256": "b1bb8c4c3811bb74e64e21763fc5cfeddf13aeda5170f9edc84ed1578ae66e50",
-      "timestamp": 1797093189,
+      "sha256": "f5a6dd93fc4ccc34c7dc0b7f7e25850dc6696dab34227731d6969b47dbf92f8d",
+      "timestamp": 1797143954,
       "url": "https://raw.githubusercontent.com/theypsilon/MultiDatabases_MiSTer/db/distribution-mister-pinned-linux/db.json.zip"
     },
     "jlrh": {
@@ -378,8 +378,8 @@
     },
     "ongo": {
       "db_id": "OngoGablogian/MiSTer_Ongo",
-      "sha256": "08a19f32e3bcbbc22be2e810793050916270bb5859d89edd275c0d620b365804",
-      "timestamp": 1797119530,
+      "sha256": "eb79cd20192ac1ee374a91899b44ff077678879a5522c7a79016c2ad9d4305e7",
+      "timestamp": 1797131657,
       "url": "https://raw.githubusercontent.com/OngoGablogian/MiSTer_Ongo/db/db.json.zip"
     },
     "roms": {
