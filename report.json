@@ -34,17 +34,13 @@
         "manual_cores": 1,
         "mgls": 1,
         "mras": 1759,
-        "shared_roms": 3,
+        "shared_roms": 0,
         "source_cores": 186,
         "unlisted_roms": 0
       },
       "directory": "_Isolated_Ongo",
       "excluded_files": [],
-      "shared_roms": [
-        "games/mame/banbam.zip",
-        "games/mame/ikki.zip",
-        "games/mame/markham.zip"
-      ],
+      "shared_roms": [],
       "source": "ongo"
     }
   },
@@ -354,11 +350,7 @@
       "reference": "ikacore_CV1k"
     }
   ],
-  "shared_roms": [
-    "games/mame/banbam.zip",
-    "games/mame/ikki.zip",
-    "games/mame/markham.zip"
-  ],
+  "shared_roms": [],
   "sources": {
     "coinop": {
       "db_id": "Coin-OpCollection/Distribution-MiSTerFPGA",
@@ -368,8 +360,8 @@
     },
     "distribution": {
       "db_id": "distribution_mister",
-      "sha256": "0b4b7c8e2d5f4a7f302c405cd42fe8e00f1e919ae4e8fb7c29964484393de575",
-      "timestamp": 1797234311,
+      "sha256": "8c775ff3cdcc61f24c8f3403741ac93a2652ea276cdc200fec94851d0291e2b4",
+      "timestamp": 1797257058,
       "url": "https://raw.githubusercontent.com/theypsilon/MultiDatabases_MiSTer/db/distribution-mister-pinned-linux/db.json.zip"
     },
     "jlrh": {
@@ -386,14 +378,14 @@
     },
     "ongo": {
       "db_id": "OngoGablogian/MiSTer_Ongo",
-      "sha256": "eb79cd20192ac1ee374a91899b44ff077678879a5522c7a79016c2ad9d4305e7",
-      "timestamp": 1797131657,
+      "sha256": "cc83b4e1fae37facf2fca76b75a30bd9b5e5b9cd4973a4ae06002638ca739ebc",
+      "timestamp": 1797284344,
       "url": "https://raw.githubusercontent.com/OngoGablogian/MiSTer_Ongo/db/db.json.zip"
     },
     "roms": {
       "db_id": "arcade_roms_db",
-      "sha256": "e163d4c5bb3ef87590af9b8ca03d36f2f67da001f4dbffd3a5a6ad564b6925b4",
-      "timestamp": 1797206245,
+      "sha256": "4793618dad8cfcf8d36018c1e9a7fc36908a160a844610d62c37c1c7157cebe6",
+      "timestamp": 1797258122,
       "url": "https://raw.githubusercontent.com/zakk4223/ArcadeROMsDB_MiSTer/db/arcade_roms_db.json.zip"
     }
   },
