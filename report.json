@@ -9,10 +9,10 @@
         "external_dependencies": 0,
         "manual_cores": 0,
         "mgls": 0,
-        "mras": 102,
+        "mras": 103,
         "shared_roms": 0,
         "source_cores": 47,
-        "unlisted_roms": 0
+        "unlisted_roms": 1
       },
       "directory": "_Isolated_jlrh",
       "excluded_files": [
@@ -49,14 +49,14 @@
     "core_aliases": 0,
     "deferred_launchers": 0,
     "dependency_cores": 18,
-    "files": 3155,
+    "files": 3156,
     "jlrh_cores": 47,
     "manual_core_launchers": 47,
     "mgls": 1,
-    "mras": 1864,
+    "mras": 1865,
     "ongo_cores": 186,
     "rom_archives": 1033,
-    "unlisted_rom_launchers": 0
+    "unlisted_rom_launchers": 1
   },
   "database_id": "Videodr0me/MiSTer_Ongo_Isolated",
   "deferred_launchers": [],
@@ -363,14 +363,14 @@
     },
     "distribution": {
       "db_id": "distribution_mister",
-      "sha256": "bc577c52c88224fd82c3416043da3f6a1288a35137a0f47b40f6f2d1a5b6cef1",
-      "timestamp": 1797417835,
+      "sha256": "163755bc25bd9575361a7fcf82c8de0a2e1ae4f08f366886bda90cb99e5fb7fe",
+      "timestamp": 1797448063,
       "url": "https://raw.githubusercontent.com/theypsilon/MultiDatabases_MiSTer/db/distribution-mister-pinned-linux/db.json.zip"
     },
     "jlrh": {
       "db_id": "jlrh/jlrh-misterfpga-db",
-      "sha256": "0e823c717755a562a55af92355bd9417675365d111db9c98b92968567d968ae9",
-      "timestamp": 1795042106,
+      "sha256": "70c0d30cecd2245c158e11b9d7d7107e6362d3ec63221cb3a0b024a51ed5932d",
+      "timestamp": 1797438037,
       "url": "https://raw.githubusercontent.com/jlrh/jlrh-misterfpga-db/db/db.json.zip"
     },
     "jtcores": {
@@ -392,6 +392,15 @@
       "url": "https://raw.githubusercontent.com/zakk4223/ArcadeROMsDB_MiSTer/db/arcade_roms_db.json.zip"
     }
   },
-  "unlisted_roms": [],
+  "unlisted_roms": [
+    {
+      "launcher": "_Isolated_jlrh/After the War (FF, Dinamic-Inder, 1991).mra",
+      "zip_alternatives": [
+        [
+          "afterwar.zip"
+        ]
+      ]
+    }
+  ],
   "validation_scope": "Launcher hashes, XML, destination paths and catalog dependencies. ROM bytes and hardware behavior are not tested."
 }
