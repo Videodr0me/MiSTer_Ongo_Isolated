@@ -33,7 +33,7 @@
         "external_dependencies": 18,
         "manual_cores": 1,
         "mgls": 1,
-        "mras": 1759,
+        "mras": 1762,
         "shared_roms": 0,
         "source_cores": 186,
         "unlisted_roms": 0
@@ -49,13 +49,13 @@
     "core_aliases": 0,
     "deferred_launchers": 0,
     "dependency_cores": 18,
-    "files": 3153,
+    "files": 3155,
     "jlrh_cores": 47,
     "manual_core_launchers": 47,
     "mgls": 1,
-    "mras": 1861,
+    "mras": 1864,
     "ongo_cores": 186,
-    "rom_archives": 1034,
+    "rom_archives": 1033,
     "unlisted_rom_launchers": 0
   },
   "database_id": "Videodr0me/MiSTer_Ongo_Isolated",
@@ -74,6 +74,9 @@
         "_Isolated_Ongo/Cabal PGM.mra",
         "_Isolated_Ongo/Chuugokuryuu Pretty Chance [Dragon World Pretty Chance] (V101 09-26-01 10-23-26, Japan).mra",
         "_Isolated_Ongo/DoDonPachi Dai-Ou-Jou - Blue Label Arrange.mra",
+        "_Isolated_Ongo/_alternatives/_DoDonPachi III/DoDonPachi Dai-Ou-Jou Black Label (2011.03.03 CONVERSION+).mra",
+        "_Isolated_Ongo/_alternatives/_Espgaluda/Espgaluda (2003.10.15 SAVEFIX VER).mra",
+        "_Isolated_Ongo/_alternatives/_Ketsui - Kizuna Jigoku Tachi/Ketsui - Kizuna Jigoku Tachi (2003.01.01. SAVEFIX VER).mra",
         "_Isolated_Ongo/_alternatives/_Ketsui - Kizuna Jigoku Tachi/Ketsui Deathtiny - Kizuna Jigoku Tachi (Custom Difficulty 2).mra",
         "_Isolated_Ongo/_alternatives/_Ketsui - Kizuna Jigoku Tachi/Ketsui Deathtiny - Kizuna Jigoku Tachi (Custom Difficulty 3).mra",
         "_Isolated_Ongo/_alternatives/_Ketsui - Kizuna Jigoku Tachi/Ketsui Deathtiny - Kizuna Jigoku Tachi (Custom Difficulty 4).mra",
@@ -360,8 +363,8 @@
     },
     "distribution": {
       "db_id": "distribution_mister",
-      "sha256": "8c775ff3cdcc61f24c8f3403741ac93a2652ea276cdc200fec94851d0291e2b4",
-      "timestamp": 1797257058,
+      "sha256": "b07bcae828c0828245de0b63c18b729a0c4b179effc8a61cf4d0b405f55e0b69",
+      "timestamp": 1797378316,
       "url": "https://raw.githubusercontent.com/theypsilon/MultiDatabases_MiSTer/db/distribution-mister-pinned-linux/db.json.zip"
     },
     "jlrh": {
@@ -378,14 +381,14 @@
     },
     "ongo": {
       "db_id": "OngoGablogian/MiSTer_Ongo",
-      "sha256": "cc83b4e1fae37facf2fca76b75a30bd9b5e5b9cd4973a4ae06002638ca739ebc",
-      "timestamp": 1797284344,
+      "sha256": "686ff2dfa64dd1642bbacc57bf1a8b335f41b7c1762421696ac288831bc1ea20",
+      "timestamp": 1797373657,
       "url": "https://raw.githubusercontent.com/OngoGablogian/MiSTer_Ongo/db/db.json.zip"
     },
     "roms": {
       "db_id": "arcade_roms_db",
-      "sha256": "4793618dad8cfcf8d36018c1e9a7fc36908a160a844610d62c37c1c7157cebe6",
-      "timestamp": 1797258122,
+      "sha256": "09918b9f524b0997dffec5fd5db9ddaeece534b3534d562bf2c842dc43f4f33b",
+      "timestamp": 1797338905,
       "url": "https://raw.githubusercontent.com/zakk4223/ArcadeROMsDB_MiSTer/db/arcade_roms_db.json.zip"
     }
   },
