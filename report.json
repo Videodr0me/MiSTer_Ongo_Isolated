@@ -29,18 +29,29 @@
         "core_aliases": 0,
         "cores": 204,
         "deferred_launchers": 0,
-        "excluded_files": 0,
+        "excluded_files": 1,
         "external_dependencies": 18,
         "manual_cores": 1,
         "mgls": 1,
         "mras": 1762,
-        "shared_roms": 0,
+        "shared_roms": 5,
         "source_cores": 186,
         "unlisted_roms": 0
       },
       "directory": "_Isolated_Ongo",
-      "excluded_files": [],
-      "shared_roms": [],
+      "excluded_files": [
+        {
+          "path": "games/mame/wbml.zip",
+          "reason": "Unused archive conflicts with standard ROMs"
+        }
+      ],
+      "shared_roms": [
+        "games/mame/brain.zip",
+        "games/mame/choplift.zip",
+        "games/mame/dakkochn.zip",
+        "games/mame/gardia.zip",
+        "games/mame/hvymetal.zip"
+      ],
       "source": "ongo"
     }
   },
@@ -49,18 +60,22 @@
     "core_aliases": 0,
     "deferred_launchers": 0,
     "dependency_cores": 18,
-    "files": 3156,
+    "files": 3150,
     "jlrh_cores": 47,
     "manual_core_launchers": 47,
     "mgls": 1,
     "mras": 1865,
     "ongo_cores": 186,
-    "rom_archives": 1033,
+    "rom_archives": 1027,
     "unlisted_rom_launchers": 1
   },
   "database_id": "Videodr0me/MiSTer_Ongo_Isolated",
   "deferred_launchers": [],
   "excluded_files": [
+    {
+      "path": "games/mame/wbml.zip",
+      "reason": "Unused archive conflicts with standard ROMs"
+    },
     {
       "path": "_Arcade/cores/.gitkeep",
       "reason": "Empty packaging marker"
@@ -353,7 +368,13 @@
       "reference": "ikacore_CV1k"
     }
   ],
-  "shared_roms": [],
+  "shared_roms": [
+    "games/mame/brain.zip",
+    "games/mame/choplift.zip",
+    "games/mame/dakkochn.zip",
+    "games/mame/gardia.zip",
+    "games/mame/hvymetal.zip"
+  ],
   "sources": {
     "coinop": {
       "db_id": "Coin-OpCollection/Distribution-MiSTerFPGA",
@@ -363,8 +384,8 @@
     },
     "distribution": {
       "db_id": "distribution_mister",
-      "sha256": "62031e01099601827469af1f767caad6d52e81f88f01792af6ea88ca6c7e2c8b",
-      "timestamp": 1797627948,
+      "sha256": "6449a549fd7ee6b4a6c6e4d8418ec9b5a23f8c3a66aa1c59b4d62cf215533340",
+      "timestamp": 1797649441,
       "url": "https://raw.githubusercontent.com/theypsilon/MultiDatabases_MiSTer/db/distribution-mister-pinned-linux/db.json.zip"
     },
     "jlrh": {
@@ -387,8 +408,8 @@
     },
     "roms": {
       "db_id": "arcade_roms_db",
-      "sha256": "09918b9f524b0997dffec5fd5db9ddaeece534b3534d562bf2c842dc43f4f33b",
-      "timestamp": 1797338905,
+      "sha256": "2527dc91a192983b89ace6e62187c8679c5b865eafeb6f448269df3bf1ea3a85",
+      "timestamp": 1797643575,
       "url": "https://raw.githubusercontent.com/zakk4223/ArcadeROMsDB_MiSTer/db/arcade_roms_db.json.zip"
     }
   },
