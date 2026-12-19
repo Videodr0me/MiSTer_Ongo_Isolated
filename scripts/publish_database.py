@@ -6,6 +6,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import time
 import urllib.error
 import urllib.request
 
@@ -14,6 +15,19 @@ from build_database import BuildError, check_repository, read_database, safe_pat
 
 def git_blob_hash(data):
     return hashlib.sha1(b"blob " + str(len(data)).encode() + b"\0" + data).hexdigest()
+
+
+def verify_publication(api, previous, expected):
+    # A read immediately after a successful update can still return the old ref.
+    for delay in (0, 1, 2, 4):
+        if delay:
+            time.sleep(delay)
+        current = api("git/ref/heads/db")["object"]["sha"]
+        if current == expected:
+            return
+        if current != previous:
+            break
+    raise BuildError("Published branch verification failed")
 
 
 def main():
@@ -93,8 +107,7 @@ def main():
     new_commit = api("git/commits", {"message": "Refresh isolated arcade collections",
         "tree": new_tree["sha"], "parents": [head], "author": identity, "committer": identity})
     api("git/refs/heads/db", {"sha": new_commit["sha"], "force": False}, method="PATCH")
-    if api("git/ref/heads/db")["object"]["sha"] != new_commit["sha"]:
-        raise BuildError("Published branch verification failed")
+    verify_publication(api, head, new_commit["sha"])
     print("Published database commit " + new_commit["sha"])
 
 

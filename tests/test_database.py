@@ -6,12 +6,18 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import Mock, patch
 import xml.etree.ElementTree as ET
 
 SOURCE = Path(__file__).resolve().parents[1] / "scripts" / "build_database.py"
 SPEC = importlib.util.spec_from_file_location("adapter", SOURCE)
 adapter = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(adapter)
+
+PUBLISH_SPEC = importlib.util.spec_from_file_location("publisher", SOURCE.with_name("publish_database.py"))
+publisher = importlib.util.module_from_spec(PUBLISH_SPEC)
+with patch.dict("sys.modules", {"build_database": adapter}):
+    PUBLISH_SPEC.loader.exec_module(publisher)
 
 
 def metadata(data=b"fixture", **extra):
@@ -278,6 +284,53 @@ class AdapterTests(unittest.TestCase):
         result, report, _ = adapter.build(config, dbs, {"ongo": launchers})
         self.assertNotIn("games/mame/example.zip", result["files"])
         self.assertEqual(report["shared_roms"], ["games/mame/example.zip"])
+
+    def test_unused_ongo_wbml_collision(self):
+        config, dbs, launchers = fixture()
+        policy = json.loads((SOURCE.parents[1] / "adapter.json").read_text())["collections"]["ongo"]
+        config["collections"]["ongo"]["unused_rom_conflicts"] = policy.get("unused_rom_conflicts", {})
+        path = "games/mame/wbml.zip"
+        source = dbs["ongo"]["files"][path] = metadata(hash="a5da561949f02ac1545212f8b4e0ab12", size=1165828)
+        standard = dbs["roms"]["files"]["|" + path] = metadata(hash="e2835052c18effebf546fec85add7f30", size=1222077)
+        result, report, _ = adapter.build(config, dbs, {"ongo": launchers})
+        self.assertNotIn(path, result["files"])
+        self.assertNotIn(path, report["shared_roms"])
+        self.assertIn(path, [row["path"] for row in report["excluded_files"]])
+
+        for entry in (source, standard):
+            for key, changed in (("hash", "f" * 32), ("size", 1)):
+                with patch.dict(entry, {key: changed}), self.assertRaisesRegex(adapter.BuildError, "ROM conflicts"):
+                    adapter.build(config, dbs, {"ongo": launchers})
+
+        # A part override in the other collection must also stop the exclusion.
+        config["collections"]["jlrh"] = {"directory": "_Isolated_jlrh", "source": "jlrh",
+                                           "minimum_launchers": 1, "minimum_cores": 1}
+        alt = "_Arcade/_alternatives/_Example/Example.mra"
+        data = (b"<misterromdescription><rbf>Example</rbf><rom zip='other.zip'>"
+                b"<part name='file' zip='alt.zip|/mame/WBML.ZIP'/></rom></misterromdescription>")
+        dbs["jlrh"] = database({alt: metadata(data), "_Arcade/cores/Example.rbf": metadata()})
+        with self.assertRaisesRegex(adapter.BuildError, "ROM conflicts"):
+            adapter.build(config, dbs, {"ongo": launchers, "jlrh": {alt: (data, ET.fromstring(data), "Example")}})
+
+        del dbs["roms"]["files"]["|" + path]
+        del config["collections"]["jlrh"]
+        result, _, _ = adapter.build(config, dbs, {"ongo": launchers})
+        self.assertEqual(result["files"][path]["hash"], source["hash"])
+
+    @patch("time.sleep")
+    def test_verify_publication_after_stale_ref(self, sleep):
+        def result(sha):
+            return {"object": {"sha": sha}}
+
+        read = Mock(side_effect=[result("old"), result("new")])
+        publisher.verify_publication(read, "old", "new")
+        self.assertEqual(read.call_count, 2)
+        self.assertTrue(all(c.args == ("git/ref/heads/db",) and not c.kwargs for c in read.call_args_list))
+        for sha, expected_calls in (("other", 1), ("old", 4)):
+            read = Mock(return_value=result(sha))
+            with self.assertRaisesRegex(adapter.BuildError, "verification failed"):
+                publisher.verify_publication(read, "old", "new")
+            self.assertEqual(read.call_count, expected_calls)
 
     def test_case_insensitive_collision_rejected(self):
         config, dbs, launchers = fixture()

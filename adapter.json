@@ -37,6 +37,12 @@
       "minimum_cores": 25,
       "dependency_priority": ["distribution", "jtcores", "coinop"],
       "game_directories": ["mame", "hbmame", "Battletoads", "kinst", "kinst2"],
+      "unused_rom_conflicts": {
+        "games/mame/wbml.zip": {
+          "source": {"hash": "a5da561949f02ac1545212f8b4e0ab12", "size": 1165828},
+          "standard": {"hash": "e2835052c18effebf546fec85add7f30", "size": 1222077}
+        }
+      },
       "core_aliases": {
         "arcade-agress": "bazset_Agress",
         "plumppop_bazset_b01": "bazset_PlumpPop",

@@ -305,9 +305,24 @@ def collection_roots(collections):
         roots.add(root.casefold())
 
 
-def shared_games(collections, dbs):
+def reviewed_unused_rom(policy, path, source, standard, launchers):
+    review = policy.get("unused_rom_conflicts", {}).get(path)
+    if not review or not re.fullmatch(r"games/mame/[^/]+\.zip", path):
+        return False
+    for key, spec in (("source", source), ("standard", standard)):
+        if review.get(key) != {"hash": spec["hash"], "size": spec["size"]}:
+            return False
+    # Conservatively reject any launcher reference, including part overrides and ZIP alternatives.
+    name = PurePosixPath(path).name.casefold()
+    return not any(name in value.casefold()
+                   for group in launchers.values() for _, xml, _ in group.values()
+                   for node in xml.iter() for value in node.attrib.values())
+
+
+def shared_games(collections, dbs, launchers):
     normal = {p.lstrip("|").casefold(): spec for p, spec in dbs["roms"]["files"].items()}
     files, folded, shared = {}, {}, {}
+    excluded = {key: [] for key in collections}
     for key, policy in collections.items():
         source = dbs[policy["source"]]
         shared[key] = []
@@ -320,13 +335,16 @@ def shared_games(collections, dbs):
             other = normal.get(path.casefold())
             if other is not None:
                 if (spec["hash"], spec["size"]) != (other["hash"], other["size"]):
+                    if reviewed_unused_rom(policy, path, spec, other, launchers):
+                        excluded[key].append({"path": path, "reason": "Unused archive conflicts with standard ROMs"})
+                        continue
                     raise BuildError("ROM conflicts with the standard Arcade ROMs database: " + path)
                 shared[key].append(path)
             else:
                 register(files, folded, path, spec)
     archives = {PurePosixPath(p).name.casefold() for p in (*normal, *files)
                 if p.casefold().startswith(("games/mame/", "games/hbmame/"))}
-    return files, archives, shared
+    return files, archives, shared, excluded
 
 
 def build_collection(key, config, dbs, launchers, games, known_roms, repository):
@@ -463,7 +481,7 @@ def build(config, dbs, launchers, previous=None):
     check_repository(config, config["repository"])
     collections = config["collections"]
     collection_roots(collections)
-    files, archives, shared = shared_games(collections, dbs)
+    files, archives, shared, excluded = shared_games(collections, dbs, launchers)
     folded = {p.casefold(): p for p in files}
     games = set(files)
     report = {"collections": {}}
@@ -474,6 +492,7 @@ def build(config, dbs, launchers, previous=None):
         for path, spec in entries.items():
             register(files, folded, path, spec)
         payloads.update(blobs)
+        details["excluded_files"].extend(excluded[key])
         details["shared_roms"] = shared[key]
         report["collections"][key] = {"directory": policy["directory"], "source": policy["source"],
                                       "counts": {**counts, **{k: len(v) for k, v in details.items()}},
