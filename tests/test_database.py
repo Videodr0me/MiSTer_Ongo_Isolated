@@ -285,37 +285,47 @@ class AdapterTests(unittest.TestCase):
         self.assertNotIn("games/mame/example.zip", result["files"])
         self.assertEqual(report["shared_roms"], ["games/mame/example.zip"])
 
-    def test_unused_ongo_wbml_collision(self):
-        config, dbs, launchers = fixture()
+    def test_unused_ongo_rom_collisions(self):
+        cases = (
+            ("games/mame/wbml.zip",
+             ("a5da561949f02ac1545212f8b4e0ab12", 1165828),
+             ("e2835052c18effebf546fec85add7f30", 1222077)),
+            ("games/mame/batsugun.zip",
+             ("c2bef4241374eb936d9eddaa6b17ecc7", 5745525),
+             ("759d120801d19d2ed8ce330f35a48493", 5745057)),
+        )
         policy = json.loads((SOURCE.parents[1] / "adapter.json").read_text())["collections"]["ongo"]
-        config["collections"]["ongo"]["unused_rom_conflicts"] = policy.get("unused_rom_conflicts", {})
-        path = "games/mame/wbml.zip"
-        source = dbs["ongo"]["files"][path] = metadata(hash="a5da561949f02ac1545212f8b4e0ab12", size=1165828)
-        standard = dbs["roms"]["files"]["|" + path] = metadata(hash="e2835052c18effebf546fec85add7f30", size=1222077)
-        result, report, _ = adapter.build(config, dbs, {"ongo": launchers})
-        self.assertNotIn(path, result["files"])
-        self.assertNotIn(path, report["shared_roms"])
-        self.assertIn(path, [row["path"] for row in report["excluded_files"]])
+        for path, (src_hash, src_size), (std_hash, std_size) in cases:
+            with self.subTest(path=path):
+                config, dbs, launchers = fixture()
+                config["collections"]["ongo"]["unused_rom_conflicts"] = policy.get("unused_rom_conflicts", {})
+                source = dbs["ongo"]["files"][path] = metadata(hash=src_hash, size=src_size)
+                standard = dbs["roms"]["files"]["|" + path] = metadata(hash=std_hash, size=std_size)
+                result, report, _ = adapter.build(config, dbs, {"ongo": launchers})
+                self.assertNotIn(path, result["files"])
+                self.assertNotIn(path, report["shared_roms"])
+                self.assertIn(path, [row["path"] for row in report["excluded_files"]])
 
-        for entry in (source, standard):
-            for key, changed in (("hash", "f" * 32), ("size", 1)):
-                with patch.dict(entry, {key: changed}), self.assertRaisesRegex(adapter.BuildError, "ROM conflicts"):
-                    adapter.build(config, dbs, {"ongo": launchers})
+                for entry in (source, standard):
+                    for key, changed in (("hash", "f" * 32), ("size", 1)):
+                        with patch.dict(entry, {key: changed}), self.assertRaisesRegex(adapter.BuildError, "ROM conflicts"):
+                            adapter.build(config, dbs, {"ongo": launchers})
 
-        # A part override in the other collection must also stop the exclusion.
-        config["collections"]["jlrh"] = {"directory": "_Isolated_jlrh", "source": "jlrh",
-                                           "minimum_launchers": 1, "minimum_cores": 1}
-        alt = "_Arcade/_alternatives/_Example/Example.mra"
-        data = (b"<misterromdescription><rbf>Example</rbf><rom zip='other.zip'>"
-                b"<part name='file' zip='alt.zip|/mame/WBML.ZIP'/></rom></misterromdescription>")
-        dbs["jlrh"] = database({alt: metadata(data), "_Arcade/cores/Example.rbf": metadata()})
-        with self.assertRaisesRegex(adapter.BuildError, "ROM conflicts"):
-            adapter.build(config, dbs, {"ongo": launchers, "jlrh": {alt: (data, ET.fromstring(data), "Example")}})
+                # A part override in the other collection must also stop the exclusion.
+                config["collections"]["jlrh"] = {"directory": "_Isolated_jlrh", "source": "jlrh",
+                                                   "minimum_launchers": 1, "minimum_cores": 1}
+                alt = "_Arcade/_alternatives/_Example/Example.mra"
+                archive_upper = path.rsplit("/", 1)[-1].upper().encode()
+                data = (b"<misterromdescription><rbf>Example</rbf><rom zip='other.zip'>"
+                        b"<part name='file' zip='alt.zip|/mame/" + archive_upper + b"'/></rom></misterromdescription>")
+                dbs["jlrh"] = database({alt: metadata(data), "_Arcade/cores/Example.rbf": metadata()})
+                with self.assertRaisesRegex(adapter.BuildError, "ROM conflicts"):
+                    adapter.build(config, dbs, {"ongo": launchers, "jlrh": {alt: (data, ET.fromstring(data), "Example")}})
 
-        del dbs["roms"]["files"]["|" + path]
-        del config["collections"]["jlrh"]
-        result, _, _ = adapter.build(config, dbs, {"ongo": launchers})
-        self.assertEqual(result["files"][path]["hash"], source["hash"])
+                del dbs["roms"]["files"]["|" + path]
+                del config["collections"]["jlrh"]
+                result, _, _ = adapter.build(config, dbs, {"ongo": launchers})
+                self.assertEqual(result["files"][path]["hash"], source["hash"])
 
     @patch("time.sleep")
     def test_verify_publication_after_stale_ref(self, sleep):

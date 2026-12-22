@@ -38,6 +38,10 @@
       "dependency_priority": ["distribution", "jtcores", "coinop"],
       "game_directories": ["mame", "hbmame", "Battletoads", "kinst", "kinst2"],
       "unused_rom_conflicts": {
+        "games/mame/batsugun.zip": {
+          "source": {"hash": "c2bef4241374eb936d9eddaa6b17ecc7", "size": 5745525},
+          "standard": {"hash": "759d120801d19d2ed8ce330f35a48493", "size": 5745057}
+        },
         "games/mame/wbml.zip": {
           "source": {"hash": "a5da561949f02ac1545212f8b4e0ab12", "size": 1165828},
           "standard": {"hash": "e2835052c18effebf546fec85add7f30", "size": 1222077}
