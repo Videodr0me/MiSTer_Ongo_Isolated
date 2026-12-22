@@ -27,31 +27,20 @@
     "ongo": {
       "counts": {
         "core_aliases": 0,
-        "cores": 204,
+        "cores": 205,
         "deferred_launchers": 0,
-        "excluded_files": 1,
+        "excluded_files": 0,
         "external_dependencies": 18,
-        "manual_cores": 1,
+        "manual_cores": 0,
         "mgls": 1,
         "mras": 1762,
-        "shared_roms": 5,
-        "source_cores": 186,
+        "shared_roms": 0,
+        "source_cores": 187,
         "unlisted_roms": 0
       },
       "directory": "_Isolated_Ongo",
-      "excluded_files": [
-        {
-          "path": "games/mame/wbml.zip",
-          "reason": "Unused archive conflicts with standard ROMs"
-        }
-      ],
-      "shared_roms": [
-        "games/mame/brain.zip",
-        "games/mame/choplift.zip",
-        "games/mame/dakkochn.zip",
-        "games/mame/gardia.zip",
-        "games/mame/hvymetal.zip"
-      ],
+      "excluded_files": [],
+      "shared_roms": [],
       "source": "ongo"
     }
   },
@@ -60,22 +49,18 @@
     "core_aliases": 0,
     "deferred_launchers": 0,
     "dependency_cores": 18,
-    "files": 3150,
+    "files": 3151,
     "jlrh_cores": 47,
-    "manual_core_launchers": 47,
+    "manual_core_launchers": 0,
     "mgls": 1,
     "mras": 1865,
-    "ongo_cores": 186,
+    "ongo_cores": 187,
     "rom_archives": 1027,
     "unlisted_rom_launchers": 1
   },
   "database_id": "Videodr0me/MiSTer_Ongo_Isolated",
   "deferred_launchers": [],
   "excluded_files": [
-    {
-      "path": "games/mame/wbml.zip",
-      "reason": "Unused archive conflicts with standard ROMs"
-    },
     {
       "path": "_Arcade/cores/.gitkeep",
       "reason": "Empty packaging marker"
@@ -313,68 +298,8 @@
       "source": "_Arcade/cores/zerowing_20240404.rbf"
     }
   ],
-  "manual_cores": [
-    {
-      "instructions": "Obtain Raki's CV1000 core separately and place its RBF in _Isolated_Ongo/cores.",
-      "launchers": [
-        "_Isolated_Ongo/_Cave CV1000/Akai Katana (Japan, 2010- 8-13 MASTER VER.).mra",
-        "_Isolated_Ongo/_Cave CV1000/Deathsmiles (Japan, 2007-10-09 MASTER VER).mra",
-        "_Isolated_Ongo/_Cave CV1000/Deathsmiles MegaBlack Label (Japan, 2008-10-06 MEGABLACK LABEL VER).mra",
-        "_Isolated_Ongo/_Cave CV1000/DoDonPachi Dai-Fukkatsu Black Label (Japan, 2010-1-18 BLACK LABEL).mra",
-        "_Isolated_Ongo/_Cave CV1000/DoDonPachi Dai-Fukkatsu Ver 1.5 (Japan, 2008-06-23 MASTER VER 1.5).mra",
-        "_Isolated_Ongo/_Cave CV1000/DoDonPachi SaiDaiOuJou (Japan, 2012- 4-20).mra",
-        "_Isolated_Ongo/_Cave CV1000/Espgaluda II (Japan, 2005-11-14.MASTER VER.).mra",
-        "_Isolated_Ongo/_Cave CV1000/Ibara (Japan, 2005-03-22 MASTER VER.., '06. 3. 7 ver.).mra",
-        "_Isolated_Ongo/_Cave CV1000/Ibara Kuro Black Label (Japan, 2006-02-06. MASTER VER.).mra",
-        "_Isolated_Ongo/_Cave CV1000/Ibara Kuro Black Label - Show Time (2026-10-12).mra",
-        "_Isolated_Ongo/_Cave CV1000/Medal Mahjong Moukari Bancho (Japan, 2007-06-05 MASTER VER.).mra",
-        "_Isolated_Ongo/_Cave CV1000/Muchi Muchi Pork! (Japan, 2007- 4-17 MASTER VER.).mra",
-        "_Isolated_Ongo/_Cave CV1000/Muchi Muchi Pork! Roppaku (2026-10-14 build 15).mra",
-        "_Isolated_Ongo/_Cave CV1000/Mushihime-Sama (Japan, 2004-10-12.MASTER VER.).mra",
-        "_Isolated_Ongo/_Cave CV1000/Mushihime-Sama Futari Black Label - Another Ver (World, 2009-11-27 INTERNATIONAL BL).mra",
-        "_Isolated_Ongo/_Cave CV1000/Mushihime-Sama Futari Ver 1.5 (Japan, 2006-12-8.MASTER VER. 1.54.).mra",
-        "_Isolated_Ongo/_Cave CV1000/Mushihime-Sama Matsuri Ver 1.5 (Japan, 2011-5-23 CAVEMATSURI VER1.5).mra",
-        "_Isolated_Ongo/_Cave CV1000/Pink Sweets - Ibara Sorekara (Japan, 2006-04-06 MASTER VER....).mra",
-        "_Isolated_Ongo/_Cave CV1000/Pink Sweets Rosy Future (2026-10-15).mra",
-        "_Isolated_Ongo/_Cave CV1000/Puzzle! Mushihime-Tama (Japan, 2005-09-09.MASTER VER).mra",
-        "_Isolated_Ongo/_Cave CV1000/_Cave CV1000 Practice ROMs/Akai Katana (Practice ROM).mra",
-        "_Isolated_Ongo/_Cave CV1000/_Cave CV1000 Practice ROMs/Deathsmiles (Practice ROM).mra",
-        "_Isolated_Ongo/_Cave CV1000/_Cave CV1000 Practice ROMs/DoDonPachi Dai-Fukkatsu Black Label (Practice ROM).mra",
-        "_Isolated_Ongo/_Cave CV1000/_Cave CV1000 Practice ROMs/DoDonPachi Dai-Fukkatsu Ver 1.5 (Practice ROM).mra",
-        "_Isolated_Ongo/_Cave CV1000/_Cave CV1000 Practice ROMs/DoDonPachi SaiDaiOuJou (Practice ROM).mra",
-        "_Isolated_Ongo/_Cave CV1000/_Cave CV1000 Practice ROMs/Espgaluda II (Practice ROM).mra",
-        "_Isolated_Ongo/_Cave CV1000/_Cave CV1000 Practice ROMs/Mushihime-Sama (Practice ROM).mra",
-        "_Isolated_Ongo/_Cave CV1000/_Cave CV1000 Practice ROMs/Mushihime-Sama Futari Black Label (Practice ROM).mra",
-        "_Isolated_Ongo/_Cave CV1000/_Cave CV1000 Practice ROMs/Mushihime-Sama Futari Black Label - Another Ver (Practice ROM).mra",
-        "_Isolated_Ongo/_Cave CV1000/_Cave CV1000 Practice ROMs/Mushihime-Sama Futari Ver 1.5 (Practice ROM).mra",
-        "_Isolated_Ongo/_Cave CV1000/_Cave CV1000 Practice ROMs/Mushihime-Sama Matsuri Ver 1.5 (Practice ROM).mra",
-        "_Isolated_Ongo/_Cave CV1000/_alternatives/_DoDonPachi Dai-Fukkatsu/DoDonPachi Dai-Fukkatsu Ver 1.0 (Japan, 2008-05-16 MASTER VER).mra",
-        "_Isolated_Ongo/_Cave CV1000/_alternatives/_DoDonPachi SaiDaiOuJou/DoDonPachi SaiDaiOuJou & Knuckles (CaveDwellers Hack).mra",
-        "_Isolated_Ongo/_Cave CV1000/_alternatives/_Espgaluda II/Espgaluda II (Japan, 2005-11-14 MASTER VER, newer CV1000-B PCB).mra",
-        "_Isolated_Ongo/_Cave CV1000/_alternatives/_Espgaluda II/Espgaluda II (Japan, 2005-11-14 MASTER VER, original CV1000-B PCB).mra",
-        "_Isolated_Ongo/_Cave CV1000/_alternatives/_Ibara Kuro Black Label/Ibara Kuro Black Label (Japan, 2006-02-06 MASTER VER.).mra",
-        "_Isolated_Ongo/_Cave CV1000/_alternatives/_Ibara/Ibara (Japan, 2005-03-22 MASTER VER..).mra",
-        "_Isolated_Ongo/_Cave CV1000/_alternatives/_Mushihime-Sama Futari Black Label/Mushihime-Sama Futari Black Label (Japan, 2007-12-11 BLACK LABEL VER).mra",
-        "_Isolated_Ongo/_Cave CV1000/_alternatives/_Mushihime-Sama Futari/Mushihime-Sama Futari Ver 1.0 (Japan, 2006-10-23 MASTER VER.).mra",
-        "_Isolated_Ongo/_Cave CV1000/_alternatives/_Mushihime-Sama Futari/Mushihime-Sama Futari Ver 1.5 (Japan, 2006-12-8 MASTER VER 1.54).mra",
-        "_Isolated_Ongo/_Cave CV1000/_alternatives/_Mushihime-Sama/Mushihime-Sama (Japan, 2004-10-12 MASTER VER).mra",
-        "_Isolated_Ongo/_Cave CV1000/_alternatives/_Mushihime-Sama/Mushihime-Sama (Japan, 2004-10-12 MASTER VER.).mra",
-        "_Isolated_Ongo/_Cave CV1000/_alternatives/_Pink Sweets - Ibara Sorekara/Pink Sweets - Ibara Sorekara (Japan, 2006-04-06 MASTER VER.).mra",
-        "_Isolated_Ongo/_Cave CV1000/_alternatives/_Pink Sweets - Ibara Sorekara/Pink Sweets - Ibara Sorekara (Japan, 2006-04-06 MASTER VER...).mra",
-        "_Isolated_Ongo/_Cave CV1000/_alternatives/_Pink Sweets - Ibara Sorekara/Pink Sweets - Ibara Sorekara (Japan, 2006-xx-xx MASTER VER.).mra",
-        "_Isolated_Ongo/_Cave CV1000/_alternatives/_Pink Sweets - Ibara Sorekara/Pink Sweets - Suicide Club (2017-10-31 SUICIDECLUB VER., bootleg).mra",
-        "_Isolated_Ongo/_Cave CV1000/_alternatives/_Puzzle! Mushihime-Tama/Puzzle! Mushihime-Tama (Japan, 2005-09-09 MASTER VER).mra"
-      ],
-      "reference": "ikacore_CV1k"
-    }
-  ],
-  "shared_roms": [
-    "games/mame/brain.zip",
-    "games/mame/choplift.zip",
-    "games/mame/dakkochn.zip",
-    "games/mame/gardia.zip",
-    "games/mame/hvymetal.zip"
-  ],
+  "manual_cores": [],
+  "shared_roms": [],
   "sources": {
     "coinop": {
       "db_id": "Coin-OpCollection/Distribution-MiSTerFPGA",
@@ -402,8 +327,8 @@
     },
     "ongo": {
       "db_id": "OngoGablogian/MiSTer_Ongo",
-      "sha256": "686ff2dfa64dd1642bbacc57bf1a8b335f41b7c1762421696ac288831bc1ea20",
-      "timestamp": 1797373657,
+      "sha256": "fd96793451d9068d39e48614ac436d925d44e722b1244e4e36fd1ec2b000b283",
+      "timestamp": 1797897993,
       "url": "https://raw.githubusercontent.com/OngoGablogian/MiSTer_Ongo/db/db.json.zip"
     },
     "roms": {
