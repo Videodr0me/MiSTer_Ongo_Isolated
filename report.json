@@ -330,8 +330,8 @@
     },
     "distribution": {
       "db_id": "distribution_mister",
-      "sha256": "65cc5d7a331720ccfe8418d5e224a24bb4e5a536c6daa4d07d85498a33632a48",
-      "timestamp": 1798038291,
+      "sha256": "e47ccd757fbae4dff8aee4e6b709b18b31203c84e6dce541139ffb71a9d26f8d",
+      "timestamp": 1798066017,
       "url": "https://raw.githubusercontent.com/theypsilon/MultiDatabases_MiSTer/db/distribution-mister-pinned-linux/db.json.zip"
     },
     "jlrh": {
@@ -354,8 +354,8 @@
     },
     "roms": {
       "db_id": "arcade_roms_db",
-      "sha256": "532331f4e72f9bef757a03c4604e5e72f2178b16ac74a735009c06b392af576d",
-      "timestamp": 1797955262,
+      "sha256": "78ea02be6010ece1a89dd35408f83e12150536836bf4b38be1309b37accf2157",
+      "timestamp": 1798052896,
       "url": "https://raw.githubusercontent.com/zakk4223/ArcadeROMsDB_MiSTer/db/arcade_roms_db.json.zip"
     }
   },
