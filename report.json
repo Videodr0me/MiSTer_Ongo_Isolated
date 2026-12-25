@@ -34,7 +34,7 @@
         "manual_cores": 0,
         "mgls": 1,
         "mras": 1762,
-        "shared_roms": 5,
+        "shared_roms": 8,
         "source_cores": 187,
         "unlisted_roms": 0
       },
@@ -46,11 +46,14 @@
         }
       ],
       "shared_roms": [
+        "games/mame/dblaxle.zip",
         "games/mame/dogyuun.zip",
         "games/mame/fixeight.zip",
         "games/mame/ghox.zip",
         "games/mame/grindstm.zip",
-        "games/mame/kbash.zip"
+        "games/mame/kbash.zip",
+        "games/mame/racingb.zip",
+        "games/mame/sci.zip"
       ],
       "source": "ongo"
     }
@@ -60,13 +63,13 @@
     "core_aliases": 0,
     "deferred_launchers": 0,
     "dependency_cores": 18,
-    "files": 3145,
+    "files": 3142,
     "jlrh_cores": 47,
     "manual_core_launchers": 0,
     "mgls": 1,
     "mras": 1865,
     "ongo_cores": 187,
-    "rom_archives": 1021,
+    "rom_archives": 1018,
     "unlisted_rom_launchers": 1
   },
   "database_id": "Videodr0me/MiSTer_Ongo_Isolated",
@@ -315,11 +318,14 @@
   ],
   "manual_cores": [],
   "shared_roms": [
+    "games/mame/dblaxle.zip",
     "games/mame/dogyuun.zip",
     "games/mame/fixeight.zip",
     "games/mame/ghox.zip",
     "games/mame/grindstm.zip",
-    "games/mame/kbash.zip"
+    "games/mame/kbash.zip",
+    "games/mame/racingb.zip",
+    "games/mame/sci.zip"
   ],
   "sources": {
     "coinop": {
@@ -330,8 +336,8 @@
     },
     "distribution": {
       "db_id": "distribution_mister",
-      "sha256": "ef454c24934b7c4ee5c6416f5d72ad9ae6fe06b7f96d767447ea9368d3da8356",
-      "timestamp": 1798158281,
+      "sha256": "2d6d291d5640b999ec4a47dcdc9be835f832cadf5dafa0bb4903ccbda6df382e",
+      "timestamp": 1798217084,
       "url": "https://raw.githubusercontent.com/theypsilon/MultiDatabases_MiSTer/db/distribution-mister-pinned-linux/db.json.zip"
     },
     "jlrh": {
@@ -354,8 +360,8 @@
     },
     "roms": {
       "db_id": "arcade_roms_db",
-      "sha256": "78ea02be6010ece1a89dd35408f83e12150536836bf4b38be1309b37accf2157",
-      "timestamp": 1798052896,
+      "sha256": "0ff81a2ab0cb7b89453cb3ba176919de6134764e428db90c2ef0b869875833a1",
+      "timestamp": 1798207469,
       "url": "https://raw.githubusercontent.com/zakk4223/ArcadeROMsDB_MiSTer/db/arcade_roms_db.json.zip"
     }
   },
