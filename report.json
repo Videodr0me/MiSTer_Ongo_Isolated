@@ -33,7 +33,7 @@
         "external_dependencies": 18,
         "manual_cores": 0,
         "mgls": 1,
-        "mras": 1762,
+        "mras": 1763,
         "shared_roms": 8,
         "source_cores": 187,
         "unlisted_roms": 0
@@ -63,11 +63,11 @@
     "core_aliases": 0,
     "deferred_launchers": 0,
     "dependency_cores": 18,
-    "files": 3142,
+    "files": 3143,
     "jlrh_cores": 47,
     "manual_core_launchers": 0,
     "mgls": 1,
-    "mras": 1865,
+    "mras": 1866,
     "ongo_cores": 187,
     "rom_archives": 1018,
     "unlisted_rom_launchers": 1
@@ -160,7 +160,8 @@
         "_Isolated_Ongo/Dangun Feveron (No Discomen) [v1.0].mra",
         "_Isolated_Ongo/DoDonPachi (Ship Color Hack).mra",
         "_Isolated_Ongo/DoDonPachi (Ship Color No BGM).mra",
-        "_Isolated_Ongo/DoDonPachi Trainer [v1.11].mra"
+        "_Isolated_Ongo/DoDonPachi Trainer [v1.11].mra",
+        "_Isolated_Ongo/Guwange Omen [v2.8].mra"
       ],
       "reference": "cave",
       "source": "_Arcade/cores/Cave_20260825.rbf"
@@ -336,8 +337,8 @@
     },
     "distribution": {
       "db_id": "distribution_mister",
-      "sha256": "e2dcbd08ffdb1e23b294dfcbcd86fb2a4fc1a5008dfa62b122579632c06f7c30",
-      "timestamp": 1798293643,
+      "sha256": "9a612814252d403a21851319c77a3d85063a4493b6e457ef100ee99748e18d0e",
+      "timestamp": 1798320245,
       "url": "https://raw.githubusercontent.com/theypsilon/MultiDatabases_MiSTer/db/distribution-mister-pinned-linux/db.json.zip"
     },
     "jlrh": {
@@ -354,8 +355,8 @@
     },
     "ongo": {
       "db_id": "OngoGablogian/MiSTer_Ongo",
-      "sha256": "fd96793451d9068d39e48614ac436d925d44e722b1244e4e36fd1ec2b000b283",
-      "timestamp": 1797897993,
+      "sha256": "34b5856edec62c9b129e5901f575757c637a9773327b668e022c710eaae4f446",
+      "timestamp": 1798320051,
       "url": "https://raw.githubusercontent.com/OngoGablogian/MiSTer_Ongo/db/db.json.zip"
     },
     "roms": {
