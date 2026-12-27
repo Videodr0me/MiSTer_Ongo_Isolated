@@ -337,8 +337,8 @@
     },
     "distribution": {
       "db_id": "distribution_mister",
-      "sha256": "3e2d0d0e17f67d691629752f194f41c6942afb6e2af38c0b2b511e8a01cf0af2",
-      "timestamp": 1798363454,
+      "sha256": "28d41112bf2f75932c5483455aa5cb9e068660c346a4ac53e0ecaa82952b760c",
+      "timestamp": 1798398317,
       "url": "https://raw.githubusercontent.com/theypsilon/MultiDatabases_MiSTer/db/distribution-mister-pinned-linux/db.json.zip"
     },
     "jlrh": {
@@ -349,8 +349,8 @@
     },
     "jtcores": {
       "db_id": "jtcores",
-      "sha256": "751ec1dbf9195cf8fbd95616f84bba089dabec23f58c2e2c98db97afab4f3ada",
-      "timestamp": 1797617787,
+      "sha256": "31380c87c66095b243145169419c941d4d5e7c8bb1331ca09ea1cc6daa0ab55f",
+      "timestamp": 1798389211,
       "url": "https://raw.githubusercontent.com/jotego/jtcores_mister/main/jtbindb.json.zip"
     },
     "ongo": {
