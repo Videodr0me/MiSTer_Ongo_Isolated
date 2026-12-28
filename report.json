@@ -34,7 +34,7 @@
         "manual_cores": 0,
         "mgls": 1,
         "mras": 1763,
-        "shared_roms": 8,
+        "shared_roms": 9,
         "source_cores": 187,
         "unlisted_roms": 0
       },
@@ -46,6 +46,7 @@
         }
       ],
       "shared_roms": [
+        "games/mame/argus.zip",
         "games/mame/dblaxle.zip",
         "games/mame/dogyuun.zip",
         "games/mame/fixeight.zip",
@@ -63,13 +64,13 @@
     "core_aliases": 0,
     "deferred_launchers": 0,
     "dependency_cores": 18,
-    "files": 3143,
+    "files": 3142,
     "jlrh_cores": 47,
     "manual_core_launchers": 0,
     "mgls": 1,
     "mras": 1866,
     "ongo_cores": 187,
-    "rom_archives": 1018,
+    "rom_archives": 1017,
     "unlisted_rom_launchers": 1
   },
   "database_id": "Videodr0me/MiSTer_Ongo_Isolated",
@@ -319,6 +320,7 @@
   ],
   "manual_cores": [],
   "shared_roms": [
+    "games/mame/argus.zip",
     "games/mame/dblaxle.zip",
     "games/mame/dogyuun.zip",
     "games/mame/fixeight.zip",
@@ -361,8 +363,8 @@
     },
     "roms": {
       "db_id": "arcade_roms_db",
-      "sha256": "0ff81a2ab0cb7b89453cb3ba176919de6134764e428db90c2ef0b869875833a1",
-      "timestamp": 1798207469,
+      "sha256": "eba7ee9ac0ec083354e3dd2713c8d29571dfb5a6a21a3f24c19d2ce2d9948810",
+      "timestamp": 1798416240,
       "url": "https://raw.githubusercontent.com/zakk4223/ArcadeROMsDB_MiSTer/db/arcade_roms_db.json.zip"
     }
   },
