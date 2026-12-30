@@ -27,15 +27,15 @@
     "ongo": {
       "counts": {
         "core_aliases": 0,
-        "cores": 205,
+        "cores": 202,
         "deferred_launchers": 0,
         "excluded_files": 1,
         "external_dependencies": 18,
         "manual_cores": 0,
         "mgls": 1,
-        "mras": 1763,
+        "mras": 1750,
         "shared_roms": 9,
-        "source_cores": 187,
+        "source_cores": 184,
         "unlisted_roms": 0
       },
       "directory": "_Isolated_Ongo",
@@ -64,12 +64,12 @@
     "core_aliases": 0,
     "deferred_launchers": 0,
     "dependency_cores": 18,
-    "files": 3142,
+    "files": 3126,
     "jlrh_cores": 47,
     "manual_core_launchers": 0,
     "mgls": 1,
-    "mras": 1866,
-    "ongo_cores": 187,
+    "mras": 1853,
+    "ongo_cores": 184,
     "rom_archives": 1017,
     "unlisted_rom_launchers": 1
   },
@@ -357,8 +357,8 @@
     },
     "ongo": {
       "db_id": "OngoGablogian/MiSTer_Ongo",
-      "sha256": "34b5856edec62c9b129e5901f575757c637a9773327b668e022c710eaae4f446",
-      "timestamp": 1798320051,
+      "sha256": "4b670a789f05d0ebf58079113e9919b437aea0e4477af08178ea661c84ed8f88",
+      "timestamp": 1798610253,
       "url": "https://raw.githubusercontent.com/OngoGablogian/MiSTer_Ongo/db/db.json.zip"
     },
     "roms": {
