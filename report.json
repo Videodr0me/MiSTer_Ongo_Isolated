@@ -357,8 +357,8 @@
     },
     "ongo": {
       "db_id": "OngoGablogian/MiSTer_Ongo",
-      "sha256": "4b670a789f05d0ebf58079113e9919b437aea0e4477af08178ea661c84ed8f88",
-      "timestamp": 1798610253,
+      "sha256": "bb681edb4aea710164a7ee70c1240adce5f2bf7e517f5264b39de350d340decc",
+      "timestamp": 1798658844,
       "url": "https://raw.githubusercontent.com/OngoGablogian/MiSTer_Ongo/db/db.json.zip"
     },
     "roms": {
