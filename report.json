@@ -339,8 +339,8 @@
     },
     "distribution": {
       "db_id": "distribution_mister",
-      "sha256": "fe29a0480b7f2b495541ff36948e8f888e9f282ee9aa96ea9ec4cda77fef4ed0",
-      "timestamp": 1798820674,
+      "sha256": "a1bcddd1e3c252fccbf089a29d433e131905458845148db60ce516e3e9d14fcd",
+      "timestamp": 1798825157,
       "url": "https://raw.githubusercontent.com/theypsilon/MultiDatabases_MiSTer/db/distribution-mister-pinned-linux/db.json.zip"
     },
     "jlrh": {
@@ -357,8 +357,8 @@
     },
     "ongo": {
       "db_id": "OngoGablogian/MiSTer_Ongo",
-      "sha256": "76a0d01626d7c626b269b63b438ae35abfd64ac2e70af1a30499f6d79d17c0dd",
-      "timestamp": 1798749402,
+      "sha256": "4628c6b22232eb8566ca605663ac92e96308a17727af8daad237bf4edceb8e33",
+      "timestamp": 1798830490,
       "url": "https://raw.githubusercontent.com/OngoGablogian/MiSTer_Ongo/db/db.json.zip"
     },
     "roms": {
