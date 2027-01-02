@@ -27,15 +27,15 @@
     "ongo": {
       "counts": {
         "core_aliases": 0,
-        "cores": 202,
+        "cores": 201,
         "deferred_launchers": 0,
         "excluded_files": 1,
         "external_dependencies": 18,
         "manual_cores": 0,
         "mgls": 1,
-        "mras": 1750,
-        "shared_roms": 9,
-        "source_cores": 184,
+        "mras": 1746,
+        "shared_roms": 10,
+        "source_cores": 183,
         "unlisted_roms": 0
       },
       "directory": "_Isolated_Ongo",
@@ -47,6 +47,7 @@
       ],
       "shared_roms": [
         "games/mame/argus.zip",
+        "games/mame/chasehq.zip",
         "games/mame/dblaxle.zip",
         "games/mame/dogyuun.zip",
         "games/mame/fixeight.zip",
@@ -64,13 +65,13 @@
     "core_aliases": 0,
     "deferred_launchers": 0,
     "dependency_cores": 18,
-    "files": 3126,
+    "files": 3120,
     "jlrh_cores": 47,
     "manual_core_launchers": 0,
     "mgls": 1,
-    "mras": 1853,
-    "ongo_cores": 184,
-    "rom_archives": 1017,
+    "mras": 1849,
+    "ongo_cores": 183,
+    "rom_archives": 1016,
     "unlisted_rom_launchers": 1
   },
   "database_id": "Videodr0me/MiSTer_Ongo_Isolated",
@@ -321,6 +322,7 @@
   "manual_cores": [],
   "shared_roms": [
     "games/mame/argus.zip",
+    "games/mame/chasehq.zip",
     "games/mame/dblaxle.zip",
     "games/mame/dogyuun.zip",
     "games/mame/fixeight.zip",
@@ -339,8 +341,8 @@
     },
     "distribution": {
       "db_id": "distribution_mister",
-      "sha256": "a1bcddd1e3c252fccbf089a29d433e131905458845148db60ce516e3e9d14fcd",
-      "timestamp": 1798825157,
+      "sha256": "8f0c138db2e85d765dc73305b90de7e6ad7699a3774e4044dcd533713b342a39",
+      "timestamp": 1798869859,
       "url": "https://raw.githubusercontent.com/theypsilon/MultiDatabases_MiSTer/db/distribution-mister-pinned-linux/db.json.zip"
     },
     "jlrh": {
@@ -357,14 +359,14 @@
     },
     "ongo": {
       "db_id": "OngoGablogian/MiSTer_Ongo",
-      "sha256": "4628c6b22232eb8566ca605663ac92e96308a17727af8daad237bf4edceb8e33",
-      "timestamp": 1798830490,
+      "sha256": "572537868a3b349c7e449880e289b21119f886d75c46489bc14a44ef1b05b8a5",
+      "timestamp": 1798866913,
       "url": "https://raw.githubusercontent.com/OngoGablogian/MiSTer_Ongo/db/db.json.zip"
     },
     "roms": {
       "db_id": "arcade_roms_db",
-      "sha256": "eba7ee9ac0ec083354e3dd2713c8d29571dfb5a6a21a3f24c19d2ce2d9948810",
-      "timestamp": 1798416240,
+      "sha256": "27d0c0a40a11169df3f50fc4233ad5492e3d538cea09579125d524efc716f98e",
+      "timestamp": 1798847497,
       "url": "https://raw.githubusercontent.com/zakk4223/ArcadeROMsDB_MiSTer/db/arcade_roms_db.json.zip"
     }
   },
