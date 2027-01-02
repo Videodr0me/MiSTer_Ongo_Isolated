@@ -29,34 +29,18 @@
         "core_aliases": 0,
         "cores": 201,
         "deferred_launchers": 0,
-        "excluded_files": 1,
+        "excluded_files": 0,
         "external_dependencies": 18,
         "manual_cores": 0,
         "mgls": 1,
         "mras": 1746,
-        "shared_roms": 10,
+        "shared_roms": 0,
         "source_cores": 183,
         "unlisted_roms": 0
       },
       "directory": "_Isolated_Ongo",
-      "excluded_files": [
-        {
-          "path": "games/mame/batsugun.zip",
-          "reason": "Unused archive conflicts with standard ROMs"
-        }
-      ],
-      "shared_roms": [
-        "games/mame/argus.zip",
-        "games/mame/chasehq.zip",
-        "games/mame/dblaxle.zip",
-        "games/mame/dogyuun.zip",
-        "games/mame/fixeight.zip",
-        "games/mame/ghox.zip",
-        "games/mame/grindstm.zip",
-        "games/mame/kbash.zip",
-        "games/mame/racingb.zip",
-        "games/mame/sci.zip"
-      ],
+      "excluded_files": [],
+      "shared_roms": [],
       "source": "ongo"
     }
   },
@@ -77,10 +61,6 @@
   "database_id": "Videodr0me/MiSTer_Ongo_Isolated",
   "deferred_launchers": [],
   "excluded_files": [
-    {
-      "path": "games/mame/batsugun.zip",
-      "reason": "Unused archive conflicts with standard ROMs"
-    },
     {
       "path": "_Arcade/cores/.gitkeep",
       "reason": "Empty packaging marker"
@@ -320,18 +300,7 @@
     }
   ],
   "manual_cores": [],
-  "shared_roms": [
-    "games/mame/argus.zip",
-    "games/mame/chasehq.zip",
-    "games/mame/dblaxle.zip",
-    "games/mame/dogyuun.zip",
-    "games/mame/fixeight.zip",
-    "games/mame/ghox.zip",
-    "games/mame/grindstm.zip",
-    "games/mame/kbash.zip",
-    "games/mame/racingb.zip",
-    "games/mame/sci.zip"
-  ],
+  "shared_roms": [],
   "sources": {
     "coinop": {
       "db_id": "Coin-OpCollection/Distribution-MiSTerFPGA",
@@ -341,8 +310,8 @@
     },
     "distribution": {
       "db_id": "distribution_mister",
-      "sha256": "8f0c138db2e85d765dc73305b90de7e6ad7699a3774e4044dcd533713b342a39",
-      "timestamp": 1798869859,
+      "sha256": "431344fe8a8760606a7c92969d14bfac704bbf0b8046f186739a3c6d81a69d27",
+      "timestamp": 1798898668,
       "url": "https://raw.githubusercontent.com/theypsilon/MultiDatabases_MiSTer/db/distribution-mister-pinned-linux/db.json.zip"
     },
     "jlrh": {
@@ -359,8 +328,8 @@
     },
     "ongo": {
       "db_id": "OngoGablogian/MiSTer_Ongo",
-      "sha256": "572537868a3b349c7e449880e289b21119f886d75c46489bc14a44ef1b05b8a5",
-      "timestamp": 1798866913,
+      "sha256": "52a94773295ae439511721432898aa71bf5b1e938ce389c4efe579735d99a42d",
+      "timestamp": 1798881034,
       "url": "https://raw.githubusercontent.com/OngoGablogian/MiSTer_Ongo/db/db.json.zip"
     },
     "roms": {
